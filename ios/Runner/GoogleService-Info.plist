@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>127446461792-eg8qcd366b2cjfk9nmc4vu2pu5okq2u9.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.127446461792-eg8qcd366b2cjfk9nmc4vu2pu5okq2u9</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>127446461792-2ge6dtq9qj9lodfeakdk578dlcdpf9db.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyB5-1IAGdE_Dwt5MPExT5-X1rhQIXblI2E</string>
+	<key>GCM_SENDER_ID</key>
+	<string>127446461792</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.aboostoplus.app</string>
+	<key>PROJECT_ID</key>
+	<string>aboostoplus</string>
+	<key>STORAGE_BUCKET</key>
+	<string>aboostoplus.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:127446461792:ios:b5a1fc65db9cf52c114205</string>
+</dict>
+</plist>
