@@ -42,16 +42,29 @@ import 'services/permision_handler_service.dart';
 import 'services/push_notification_service.dart';
 
 // Top-level background handler (Must be outside any class)
+
+Future<void> _ensureFirebaseInitialized() async {
+  try {
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+    }
+  } on FirebaseException catch (e) {
+    if (e.code != 'duplicate-app') rethrow;
+  }
+}
+
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await _ensureFirebaseInitialized();
   await PushNotificationService.initializeLocalNotifications();
   await PushNotificationService.showDataOnlyNotification(message);
 }
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await _ensureFirebaseInitialized();
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
   await PushNotificationService.initialize();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -172,9 +185,8 @@ class _MyAppState extends State<MyApp> {
       title: 'Aboostoplus',
       debugShowCheckedModeBanner: false,
       scrollBehavior: AppScrollBehavior(),
-      theme: kIsWeb
-          ? ThemeData(primaryColor: primaryColor)
-          : AppTheme.mobileLight,
+      theme:
+          kIsWeb ? ThemeData(primaryColor: primaryColor) : AppTheme.mobileLight,
       darkTheme: kIsWeb ? null : AppTheme.mobileDark,
       themeMode: themeMode,
       builder: (context, child) =>
@@ -187,7 +199,8 @@ class _MyAppState extends State<MyApp> {
                 ? loaderWithBg(context)
                 : onlineUser == null
                     ? (_showTour
-                        ? FeatureTour(onDone: () => setState(() => _showTour = false))
+                        ? FeatureTour(
+                            onDone: () => setState(() => _showTour = false))
                         : AuthHomeScreen())
                     : onlineUser!.userType == 'Lead'
                         ? LeadBottomNavbar()
