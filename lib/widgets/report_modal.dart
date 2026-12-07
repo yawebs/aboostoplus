@@ -15,8 +15,8 @@
 //     target: ReportTarget(
 //       type: ReportTargetType.property,
 //       id: property.id.toString(),   // houses.id, or agent's uniqueId
-//       name: '3-Bed Duplex, Old GRA Layout',
-//       subtitle: 'Listed by Adaeze Okonkwo · Port Harcourt',
+//       name: '3-Bed Villa, Bole Atlas',
+//       subtitle: 'Listed by Hanna Tesfaye · Addis Ababa',
 //     ),
 //     userId: currentUser.uniqueId,
 //     onSubmitted: () => setState(() => feedItems.remove(property)),
@@ -761,8 +761,8 @@ class ReportDemoPage extends StatelessWidget {
     const target = ReportTarget(
       type: ReportTargetType.property,
       id: '482', // houses.id, as a string
-      name: '3-Bed Duplex, Old GRA Layout',
-      subtitle: 'Listed by Adaeze Okonkwo · Port Harcourt',
+      name: '3-Bed Villa, Bole Atlas',
+      subtitle: 'Listed by Hanna Tesfaye · Addis Ababa',
     );
 
     return Scaffold(

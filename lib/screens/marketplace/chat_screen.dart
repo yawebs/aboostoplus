@@ -1,4 +1,5 @@
 import 'package:eafind/widgets/verified_badge.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:eafind/theme/app_palette.dart';
 import 'dart:convert';
 import 'package:dio/dio.dart';
@@ -356,7 +357,7 @@ class _ChatScreenState extends State<ChatScreen> {
   Future<void> _callReceiver() async {
     final phone = _receiverPhone.trim();
     if (phone.isEmpty) return;
-    await FlutterPhoneDirectCaller.callNumber('+234$phone');
+    await FlutterPhoneDirectCaller.callNumber(dialable(phone.toString(), state: recieverUserModel?.state));
   }
 
   // Starter questions on an empty chat, tuned to what's being discussed.
@@ -713,7 +714,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
-                '${item.type == 'service' ? 'From ' : ''}₦${NumberFormat.compact().format(item.amount)}${item.priceSuffix}',
+                '${item.type == 'service' ? 'From ' : ''}${formatPrice(item.amount, compact: true)}${item.priceSuffix}',
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,

@@ -58,5 +58,16 @@
 		<string>Allow Aboostoplus to access your camera to record videos, capture photos, and upload them for property post, Marketplace uploads of fairly used items</string>
 		<key>NSPhotoLibraryUsageDescription</key>
         <string>Allow Aboostoplus to access your photo library so you can select and upload photos and videos for property posts, marketplace items, and your profile photo.</string>
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>com.googleusercontent.apps.127446461792-eg8qcd366b2cjfk9nmc4vu2pu5okq2u9</string>
+				</array>
+			</dict>
+		</array>
 	</dict>
 </plist>

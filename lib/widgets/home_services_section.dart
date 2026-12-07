@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:eafind/const/constant.dart';
 import 'package:eafind/models/house_type_model.dart';
 import 'package:eafind/screens/services/list_service_screen.dart';
@@ -6,7 +7,6 @@ import 'package:eafind/screens/services/moving_services_screen.dart';
 import 'package:eafind/services/service_providers_service.dart';
 import 'package:eafind/theme/app_palette.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 // Home-feed "Book a service" section: category shortcuts plus a carousel of
 // the newest providers, each with a Book button (quote request -> chat).
@@ -314,7 +314,7 @@ class _ProviderTile extends StatelessWidget {
                       Expanded(
                         child: Text(
                           p.startingPrice != null && p.startingPrice! > 0
-                              ? 'From ₦${NumberFormat.compact().format(p.startingPrice)}'
+                              ? 'From ${formatPrice(p.startingPrice, state: p.state, compact: true)}'
                               : 'Get a quote',
                           style: TextStyle(
                               fontSize: 13,

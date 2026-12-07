@@ -44,28 +44,29 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'RUN_FLUTTERFIRE_CONFIGURE',
-    appId: 'RUN_FLUTTERFIRE_CONFIGURE',
-    messagingSenderId: 'RUN_FLUTTERFIRE_CONFIGURE',
-    projectId: 'RUN_FLUTTERFIRE_CONFIGURE',
-    authDomain: 'RUN_FLUTTERFIRE_CONFIGURE',
-    storageBucket: 'RUN_FLUTTERFIRE_CONFIGURE',
+    apiKey: 'AIzaSyDHu3NZLGmWR_ZlL__xph74ealCujpx7xI',
+    appId: '1:127446461792:web:6ee81d1eed8b7f6b114205',
+    messagingSenderId: '127446461792',
+    projectId: 'aboostoplus',
+    authDomain: 'aboostoplus.firebaseapp.com',
+    storageBucket: 'aboostoplus.firebasestorage.app',
+    measurementId: 'G-657RCS1VSN',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'RUN_FLUTTERFIRE_CONFIGURE',
-    appId: 'RUN_FLUTTERFIRE_CONFIGURE',
-    messagingSenderId: 'RUN_FLUTTERFIRE_CONFIGURE',
-    projectId: 'RUN_FLUTTERFIRE_CONFIGURE',
-    storageBucket: 'RUN_FLUTTERFIRE_CONFIGURE',
+    apiKey: 'AIzaSyALOuVDt0brPXlQiwgaGv64i_RMKO20mAM',
+    appId: '1:127446461792:android:a902eeb21e8c8c9f114205',
+    messagingSenderId: '127446461792',
+    projectId: 'aboostoplus',
+    storageBucket: 'aboostoplus.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'RUN_FLUTTERFIRE_CONFIGURE',
-    appId: 'RUN_FLUTTERFIRE_CONFIGURE',
-    messagingSenderId: 'RUN_FLUTTERFIRE_CONFIGURE',
-    projectId: 'RUN_FLUTTERFIRE_CONFIGURE',
-    storageBucket: 'RUN_FLUTTERFIRE_CONFIGURE',
+    apiKey: 'AIzaSyB5-1IAGdE_Dwt5MPExT5-X1rhQIXblI2E',
+    appId: '1:127446461792:ios:b5a1fc65db9cf52c114205',
+    messagingSenderId: '127446461792',
+    projectId: 'aboostoplus',
+    storageBucket: 'aboostoplus.firebasestorage.app',
     iosBundleId: 'com.aboostoplus.app',
   );
 

@@ -4,10 +4,16 @@
 const AV_DIR = __DIR__ . '/../uploads/verification/';
 
 const AV_ID_TYPES = [
-    'nin'             => ['label' => 'NIN',                   'pattern' => '/^[0-9]{11}$/'],
-    'drivers_licence' => ['label' => "Driver's licence",      'pattern' => '/^[A-Z0-9]{8,15}$/'],
-    'passport'        => ['label' => 'International passport', 'pattern' => '/^[A-Z]{1,2}[0-9]{7,8}$/'],
-    'voters_card'     => ['label' => "Voter's card (VIN)",    'pattern' => '/^[A-Z0-9]{16,20}$/'],
+    'fayda'              => ['label' => 'Fayda national ID',     'pattern' => '/^[0-9]{12}([0-9]{4})?$/'],
+    'kebele_id'          => ['label' => 'Kebele ID',             'pattern' => '/^[A-Z0-9\/-]{3,20}$/'],
+    'somali_national_id' => ['label' => 'Somali national ID',    'pattern' => '/^[A-Z0-9-]{6,20}$/'],
+    'passport'           => ['label' => 'Passport',              'pattern' => '/^[A-Z]{1,2}[0-9]{6,9}$/'],
+    'drivers_licence'    => ['label' => "Driver's licence",      'pattern' => '/^[A-Z0-9\/-]{5,20}$/'],
+    // Nigerian types from before the move to Ethiopia/Somalia. The app no
+    // longer offers them and agent-verification.php rejects them; kept so
+    // older submissions still show a label in the admin dashboard.
+    'nin'                => ['label' => 'NIN (legacy)',          'pattern' => '/^[0-9]{11}$/'],
+    'voters_card'        => ['label' => "Voter's card (legacy)", 'pattern' => '/^[A-Z0-9]{16,20}$/'],
 ];
 
 // Creates the private documents folder, locked against direct web access.

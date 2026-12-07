@@ -464,7 +464,7 @@ $flashType = $_GET['type'] ?? 'success';
               <dl class="verify-facts">
                 <dt>Legal name</dt><dd><?= h($v['legal_name']) ?></dd>
                 <dt>Business</dt><dd><?= h($v['business_name'] ?: '—') ?></dd>
-                <dt>CAC number</dt><dd><?= h($v['cac_number'] ?: '—') ?></dd>
+                <dt>Business reg. / trade licence</dt><dd><?= h($v['cac_number'] ?: '—') ?></dd>
                 <dt>Office</dt><dd><?= h($v['office_address']) ?>, <?= h($v['state']) ?></dd>
                 <dt><?= h($idLabel) ?></dt><dd class="font-monospace"><?= h($v['id_number']) ?></dd>
               </dl>

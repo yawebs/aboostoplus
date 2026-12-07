@@ -1,4 +1,5 @@
 import 'package:eafind/theme/app_palette.dart';
+import 'package:eafind/utility/region.dart';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
@@ -85,7 +86,7 @@ class _InspectionBookingScreenState extends State<InspectionBookingScreen> {
     setState(() {
       isDialing = true;
     });
-    String number = '+234$phone'; //set the number here
+    String number = dialable(phone.toString(), state: widget.property.location); //set the number here
     bool? res = await FlutterPhoneDirectCaller.callNumber(number);
     setState(() {
       isDialing = false;
@@ -307,7 +308,7 @@ class _InspectionBookingScreenState extends State<InspectionBookingScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '₦${NumberFormat().format(widget.property.amount)}',
+                  '${formatPrice(widget.property.amount, state: widget.property.location)}',
                   style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,

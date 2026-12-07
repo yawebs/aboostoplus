@@ -18,14 +18,17 @@ class IdType {
 
 // Must match AV_ID_TYPES in lib/call/verification_lib.php.
 final List<IdType> idTypes = [
-  IdType('nin', 'NIN slip / card', '11-digit NIN', RegExp(r'^[0-9]{11}$')),
-  IdType("drivers_licence", "Driver's licence", 'e.g. ABC12345AA12',
-      RegExp(r'^[A-Z0-9]{8,15}$')),
-  IdType('passport', 'Int\'l passport', 'e.g. A12345678',
-      RegExp(r'^[A-Z]{1,2}[0-9]{7,8}$'),
+  IdType('fayda', 'Fayda national ID (Ethiopia)', '12-digit FIN or 16-digit FAN',
+      RegExp(r'^[0-9]{12}([0-9]{4})?$')),
+  IdType('kebele_id', 'Kebele ID (Ethiopia)', 'ID number as printed on the card',
+      RegExp(r'^[A-Z0-9/\-]{3,20}$')),
+  IdType('somali_national_id', 'Somali national ID',
+      'ID number as printed on the card', RegExp(r'^[A-Z0-9\-]{6,20}$')),
+  IdType('passport', 'Passport', 'e.g. EP1234567',
+      RegExp(r'^[A-Z]{1,2}[0-9]{6,9}$'),
       hasBack: false),
-  IdType('voters_card', "Voter's card", '19-character VIN',
-      RegExp(r'^[A-Z0-9]{16,20}$')),
+  IdType("drivers_licence", "Driver's licence", 'Licence number as printed',
+      RegExp(r'^[A-Z0-9/\-]{5,20}$')),
 ];
 
 IdType? idTypeFor(String key) {

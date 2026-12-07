@@ -30,7 +30,7 @@ class _CreatePostSheetState extends State<CreatePostSheet> {
   String taggedUser = 'Anonymous';
   List<DropdownMenuItem<String>> itemsCities = [];
   List<DropdownMenuItem<String>> itemsStates = [];
-  String selectedState = 'Choose State';
+  String selectedState = 'Choose Region';
   String selectedCity = 'Choose City';
   List<UserModel> taggedAgents = [];
 

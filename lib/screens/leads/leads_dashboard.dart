@@ -1,10 +1,10 @@
 import 'package:eafind/theme/app_palette.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:clipboard/clipboard.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:eafind/const/constant.dart';
 import 'package:eafind/providers/refresh_deal_provider.dart';
 import 'package:eafind/providers/usermodel_provider.dart';
-import 'package:eafind/screens/agents/bank_details.dart';
 import 'package:eafind/screens/agents/user_account.dart';
 import 'package:eafind/screens/notification_view.dart';
 import 'package:eafind/screens/users/edit_profile.dart';
@@ -37,11 +37,6 @@ class _LeadsDashboardState extends State<LeadsDashboard> {
   var currentUser = FirebaseAuth.instance.currentUser;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   UserModel? onlineUser;
-  int revenue = 0;
-  int income = 0;
-  int withdrawals = 0;
-  int avaiable = 0;
-  int pending = 0;
   var userDeals = [];
   bool isLoading = false;
   int currentAgentIndex = 0;
@@ -84,61 +79,11 @@ class _LeadsDashboardState extends State<LeadsDashboard> {
       setState(() {
         isLoading = false;
       });
-      showErrorSnackbar('Oops unable to get revenue', context);
-      // getRevenue();
+      showErrorSnackbar('Could not load your dashboard', context);
     }
   }
 
-  getRevenue() async {
-    setState(() {
-      isLoading = true;
-    });
-    try {
-      var data = [];
-      data = await DbServices.getAgentDeals(currentUser!.uid);
 
-      if (data.isNotEmpty) {
-        setState(() {
-          userDeals = data;
-          isLoading = false;
-        });
-        for (var items in data) {
-          setState(() {
-            revenue += int.parse(items['amount'].toString());
-            income += int.parse(items['amount'].toString());
-          });
-        }
-        setState(() {
-          userDeals = data;
-          isLoading = false;
-        });
-      }
-      setState(() {
-        isLoading = false;
-      });
-    } catch (e) {
-      debugPrint(e.toString());
-      setState(() {
-        isLoading = false;
-      });
-      showErrorSnackbar('Oops unable to get revenue', context);
-      // getRevenue();
-    }
-  }
-
-  getBalance() async {
-    setState(() {
-      isLoading = true;
-    });
-    try {
-      var data = await DbServices.getWalletBalance(onlineUser!.id);
-      debugPrint('Revenue data is $data');
-      setState(() {
-        revenue = data['w_balance'];
-        isLoading = false;
-      });
-    } catch (e) {}
-  }
 
   Future<List<UserModel>> getUserLeads() async {
     setState(() {
@@ -157,7 +102,6 @@ class _LeadsDashboardState extends State<LeadsDashboard> {
         isLoading = false;
       });
       showErrorSnackbar('Oops unable to get leads', context);
-      // getRevenue();
     }
     return data;
   }
@@ -167,7 +111,6 @@ class _LeadsDashboardState extends State<LeadsDashboard> {
     // TODO: implement initState
     super.initState();
     getUser();
-    getBalance();
   }
 
   @override
@@ -278,113 +221,6 @@ class _LeadsDashboardState extends State<LeadsDashboard> {
                       height: 15,
                     ),
                     Divider(),
-                    Container(
-                      height: 200,
-                      margin: const EdgeInsets.symmetric(horizontal: 5),
-                      width: width(context),
-                      child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Column(
-                              children: [
-                                Container(
-                                  width: width(context) / 1.27,
-                                  height: 130,
-                                  decoration: BoxDecoration(
-                                    image: DecorationImage(
-                                      image: AssetImage(
-                                        imageRounte(name: 'bg_wallet3.jpg'),
-                                      ),
-                                      fit: BoxFit.cover,
-                                      colorFilter: ColorFilter.mode(
-                                        primaryColor,
-                                        BlendMode.multiply,
-                                      ),
-                                    ),
-                                    borderRadius: const BorderRadius.only(
-                                      topLeft: Radius.circular(15.0),
-                                      topRight: Radius.circular(15.0),
-                                    ),
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 8.0, vertical: 10),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          onlineUser!.userType == 'User'
-                                              ? 'SPENT'
-                                              : 'Revenue',
-                                          style: TextStyle(
-                                              color: white,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                        Text(
-                                          '₦${NumberFormat().format(revenue)}  ',
-                                          style: TextStyle(
-                                              fontSize: 28,
-                                              fontWeight: FontWeight.bold,
-                                              color: white),
-                                        ),
-                                        Text(
-                                          'Last Seen ${DateFormat.yMEd().format(currentUser!.metadata.lastSignInTime!)} ${DateFormat('hh:mm').format(currentUser!.metadata.lastSignInTime!)}',
-                                          style: TextStyle(
-                                              color: grey, fontSize: 13),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(
-                                  height: 5,
-                                ),
-                                Container(
-                                  height: 65,
-                                  width: width(context) / 1.27,
-                                  child: DottedBorder(
-                                      child: Row(
-                                    children: [
-                                      pendingStats(),
-                                      DottedBorder(
-                                        child: Container(
-                                          height: 65,
-                                          width: 1,
-                                        ),
-                                      ),
-                                      availableIncomeStat()
-                                    ],
-                                  )),
-                                )
-                              ],
-                            ),
-                            Container(
-                              height: 200,
-                              width: 30,
-                              margin: EdgeInsets.only(left: 5),
-                              child: Card(
-                                color: context.palette.paperOp,
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: appRadius(
-                                  20.0,
-                                )),
-                                child: Center(
-                                  child: GestureDetector(
-                                    onTap: () =>
-                                        goTo(context, BankDetails(), false),
-                                    child: Icon(
-                                      Icons.arrow_forward_ios,
-                                      color: context.palette.accent,
-                                      size: 15,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            )
-                          ]),
-                    ),
                     Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Text(
@@ -398,27 +234,6 @@ class _LeadsDashboardState extends State<LeadsDashboard> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          GestureDetector(
-                            onTap: () => goTo(context, BankDetails(), false),
-                            child: Card(
-                              child: Container(
-                                padding: EdgeInsets.all(10),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.home,
-                                      size: 20,
-                                    ),
-                                    h5(),
-                                    Text('Bank Details')
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          w10(),
                           GestureDetector(
                             onTap: () => goTo(context, EditProfile(), false),
                             child: Card(
@@ -658,41 +473,6 @@ class _LeadsDashboardState extends State<LeadsDashboard> {
                             ],
                           ),
                           const SizedBox(height: 24),
-                          Wrap(
-                            spacing: 16,
-                            runSpacing: 16,
-                            children: [
-                              SizedBox(
-                                width: 240,
-                                child: StatTile(
-                                  icon: Icons.account_balance_wallet_outlined,
-                                  label: onlineUser!.userType == 'User'
-                                      ? 'Spent'
-                                      : 'Revenue',
-                                  value: '₦${NumberFormat().format(revenue)}',
-                                ),
-                              ),
-                              SizedBox(
-                                width: 240,
-                                child: StatTile(
-                                  icon: Icons.hourglass_empty_rounded,
-                                  label: 'Pending',
-                                  value: '₦${NumberFormat().format(income)}',
-                                  accentColor: AppColors.secondary,
-                                ),
-                              ),
-                              SizedBox(
-                                width: 240,
-                                child: StatTile(
-                                  icon: Icons.savings_outlined,
-                                  label: 'Available',
-                                  value:
-                                      '₦${NumberFormat().format(withdrawals)}',
-                                  accentColor: AppColors.success,
-                                ),
-                              ),
-                            ],
-                          ),
                           const SizedBox(height: 28),
                           const Text(
                             'Actions',
@@ -706,10 +486,6 @@ class _LeadsDashboardState extends State<LeadsDashboard> {
                             spacing: 12,
                             runSpacing: 12,
                             children: [
-                              _webActionTile(
-                                  Icons.home_outlined,
-                                  'Bank details',
-                                  () => goTo(context, BankDetails(), false)),
                               _webActionTile(
                                   Icons.edit_outlined,
                                   'Edit profile',
@@ -972,111 +748,6 @@ class _LeadsDashboardState extends State<LeadsDashboard> {
               dividerH(),
             ]),
       ),
-    );
-  }
-
-  Widget pendingStats() {
-    return SizedBox(
-      width: 120,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Row(
-            children: [
-              Icon(
-                Icons.monetization_on,
-                color: grey,
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Pending',
-                      style: TextStyle(color: context.palette.ink),
-                    ),
-                    Text(
-                      '₦${NumberFormat().format(income)}',
-                      style: TextStyle(color: context.palette.ink),
-                    )
-                  ],
-                ),
-              )
-            ],
-          )
-        ],
-      ),
-    );
-  }
-
-  Widget incomeStats() {
-    return SizedBox(
-      width: 120,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Row(
-            children: [
-              Icon(
-                Icons.monetization_on,
-                color: grey,
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      onlineUser!.userType == 'User' ? 'Bonus' : 'Income',
-                      style: TextStyle(color: context.palette.ink),
-                    ),
-                    Text(
-                      '₦${NumberFormat().format(income)}',
-                      style: TextStyle(color: context.palette.ink),
-                    )
-                  ],
-                ),
-              )
-            ],
-          )
-        ],
-      ),
-    );
-  }
-
-  Widget availableIncomeStat() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Row(
-          children: [
-            Icon(
-              Icons.monetization_on,
-              color: grey,
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Available',
-                    style: TextStyle(color: context.palette.ink),
-                  ),
-                  Text(
-                    '₦${NumberFormat().format(withdrawals)}',
-                    style: TextStyle(color: context.palette.ink),
-                  )
-                ],
-              ),
-            )
-          ],
-        )
-      ],
     );
   }
 

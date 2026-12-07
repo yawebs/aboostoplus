@@ -17,7 +17,7 @@ class EasyAccessWidget extends StatefulWidget {
 }
 
 class _EasyAccessWidgetState extends State<EasyAccessWidget> {
-  String selectedState = 'Choose State';
+  String selectedState = 'Choose Region';
   String selectedCity = 'Choose City';
   List<String> itemsHouseTypes = [];
   String selectedHouseType = 'Property Type';
@@ -153,7 +153,7 @@ class _EasyAccessWidgetState extends State<EasyAccessWidget> {
                             Padding(
                               padding: const EdgeInsets.only(left: 10),
                               child: Text(
-                                'Which state do you need this property?',
+                                'Which region do you need this property in?',
                                 style: TextStyle(color: grey),
                               ),
                             ),
@@ -171,7 +171,7 @@ class _EasyAccessWidgetState extends State<EasyAccessWidget> {
                           ],
                         ),
                       ),
-                      selectedState == 'Choose State'
+                      selectedState == 'Choose Region'
                           ? const SizedBox.shrink()
                           : FadeInRight(
                               child: Column(
