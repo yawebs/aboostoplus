@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:eafind/utility/region.dart';
 
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:dio/dio.dart';
@@ -8,7 +9,6 @@ import 'package:eafind/widgets/agent_account_profile.dart';
 import 'package:eafind/widgets/video_player_controlls_widget.dart';
 import 'package:eafind/widgets/video_reactions_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../services/db_services.dart';
 import 'video_playback_manager.dart';
@@ -314,7 +314,7 @@ class _VideoInformation extends StatelessWidget {
 
         if (property.isHouse != 0)
           Text(
-            '₦${NumberFormat().format(property.amount)}',
+            '${formatPrice(property.amount, state: property.location)}',
             style: const TextStyle(
               color: Colors.white,
               fontSize: 18,

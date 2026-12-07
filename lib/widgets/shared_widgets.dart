@@ -1,11 +1,11 @@
 import 'package:eafind/theme/app_palette.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:eafind/const/constant.dart';
 import 'package:eafind/models/property_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
-import 'package:video_player/video_player.dart';
+import 'package:eafind/widgets/video_thumbnail.dart';
 
 import '../theme/app_theme.dart';
 
@@ -969,7 +969,7 @@ class _WebPropertyCardState extends State<WebPropertyCard> {
                     property.images.isEmpty
                         ? Container(color: AppColors.surface)
                         : property.isVideo == 1
-                            ? _WebVideoThumb(url: property.images[0])
+                            ? VideoThumbnail(url: property.images[0])
                             : CachedNetworkImage(
                                 imageUrl: property.images[0],
                                 fit: BoxFit.cover,
@@ -1049,7 +1049,7 @@ class _WebPropertyCardState extends State<WebPropertyCard> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      '₦${NumberFormat().format(property.amount)}${property.priceSuffix}',
+                      '${formatPrice(property.amount, state: property.location)}${property.priceSuffix}',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
@@ -1062,96 +1062,6 @@ class _WebPropertyCardState extends State<WebPropertyCard> {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-// A static (non-autoplaying) video thumbnail for grid cards: initializes
-// just far enough to show the first frame, then stays paused — so video
-// listings get a real preview image instead of CachedNetworkImage trying
-// (and failing) to load a video file as a still image.
-class _WebVideoThumb extends StatefulWidget {
-  final String url;
-  const _WebVideoThumb({required this.url});
-
-  @override
-  State<_WebVideoThumb> createState() => _WebVideoThumbState();
-}
-
-class _WebVideoThumbState extends State<_WebVideoThumb> {
-  VideoPlayerController? _controller;
-  bool _failed = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _init();
-  }
-
-  Future<void> _init() async {
-    try {
-      final controller = VideoPlayerController.networkUrl(Uri.parse(widget.url));
-      await controller.initialize();
-      await controller.setVolume(0);
-      if (!mounted) {
-        controller.dispose();
-        return;
-      }
-      setState(() => _controller = controller);
-    } catch (_) {
-      if (mounted) setState(() => _failed = true);
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller?.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = _controller;
-    return Container(
-      color: Colors.black,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          if (controller != null && controller.value.isInitialized)
-            FittedBox(
-              fit: BoxFit.cover,
-              child: SizedBox(
-                width: controller.value.size.width,
-                height: controller.value.size.height,
-                child: VideoPlayer(controller),
-              ),
-            )
-          else if (_failed)
-            const Center(
-              child: Icon(Icons.videocam_off_outlined, color: Colors.white54),
-            )
-          else
-            const Center(
-              child: SizedBox(
-                width: 20,
-                height: 20,
-                child:
-                    CircularProgressIndicator(strokeWidth: 2, color: Colors.white70),
-              ),
-            ),
-          Center(
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Colors.black.withOpacity(.45),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.play_arrow_rounded,
-                  color: Colors.white, size: 26),
-            ),
-          ),
-        ],
       ),
     );
   }

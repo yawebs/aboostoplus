@@ -314,9 +314,9 @@ class _AreaInsightsCardState extends State<AreaInsightsCard> {
         ],
         // Always visible (not behind "see more") - fibre is a deciding
         // factor for a lot of renters.
-        if (d['mtn_fiberx'] is Map) ...[
+        if (d['home_fibre'] is Map) ...[
           const SizedBox(height: 12),
-          _fiberXStrip(palette, Map<String, dynamic>.from(d['mtn_fiberx'])),
+          _fibreStrip(palette, Map<String, dynamic>.from(d['home_fibre'])),
         ],
         if (_expanded) ...[
           if (landmarks.isNotEmpty) ...[
@@ -471,11 +471,16 @@ class _AreaInsightsCardState extends State<AreaInsightsCard> {
     );
   }
 
-  // MTN FiberX availability, in MTN's yellow, with an honest status label.
-  Widget _fiberXStrip(AppPalette palette, Map<String, dynamic> fx) {
-    const mtnYellow = Color(0xFFFFCB05);
+  // Home fibre broadband availability (Ethio Telecom / Safaricom in
+  // Ethiopia; Hormuud, Somtel, Golis or Telesom in Somalia), with an honest
+  // status label.
+  Widget _fibreStrip(AppPalette palette, Map<String, dynamic> fx) {
+    const fibreTint = Color(0xFF3A86E0);
     final status = (fx['status'] ?? 'unknown').toString().toLowerCase();
     final summary = (fx['summary'] ?? '').toString();
+    final providers = (fx['providers'] is List)
+        ? (fx['providers'] as List).map((e) => e.toString()).join(', ')
+        : '';
 
     final String label;
     final Color color;
@@ -505,9 +510,9 @@ class _AreaInsightsCardState extends State<AreaInsightsCard> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: mtnYellow.withValues(alpha: 0.10),
+        color: fibreTint.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: mtnYellow.withValues(alpha: 0.55)),
+        border: Border.all(color: fibreTint.withValues(alpha: 0.4)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -516,11 +521,11 @@ class _AreaInsightsCardState extends State<AreaInsightsCard> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: mtnYellow,
+              color: fibreTint,
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(Icons.router_rounded,
-                size: 22, color: Color(0xFF1A1A1A)),
+                size: 22, color: Colors.white),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -530,7 +535,7 @@ class _AreaInsightsCardState extends State<AreaInsightsCard> {
                 Row(
                   children: [
                     Text(
-                      'MTN FiberX',
+                      'Home fibre',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
@@ -576,10 +581,20 @@ class _AreaInsightsCardState extends State<AreaInsightsCard> {
                         fontSize: 12, height: 1.4, color: palette.inkSoft),
                   ),
                 ],
+                if (providers.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    'Providers: $providers',
+                    style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w600,
+                        color: palette.ink),
+                  ),
+                ],
                 const SizedBox(height: 4),
                 Text(
-                  'Fibre coverage varies street by street - confirm with MTN '
-                  'for this exact address.',
+                  'Fibre coverage varies street by street - confirm with the '
+                  'provider for this exact address.',
                   style: TextStyle(
                     fontSize: 10.5,
                     height: 1.35,

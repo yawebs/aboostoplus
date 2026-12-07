@@ -1,4 +1,5 @@
 import 'package:eafind/theme/app_palette.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:eafind/const/constant.dart';
 import 'package:eafind/screens/house_details_screen.dart';
 import 'package:eafind/screens/agents/user_account.dart';
@@ -98,7 +99,7 @@ class _HousesWidgetState extends State<HousesWidget> {
                         vertical: 3.0, horizontal: 2.0),
                     child: Row(
                       children: [
-                        Text('₦${widget.property.amount}'),
+                        Text('${formatPrice(widget.property.amount, state: widget.property.location)}'),
                         Text(
                           '/Yearly',
                           style: TextStyle(

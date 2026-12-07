@@ -31,8 +31,8 @@ const TOKEN_LIFETIME_DAYS = 30;
 //   (SocialAuthConfig.googleWebClientId in lib/const/social_auth_config.dart).
 // Apple: the iOS bundle ID.
 const GOOGLE_AUDIENCES = [
-    'YOUR_WEB_CLIENT_ID.apps.googleusercontent.com', // Web client (serverClientId)
-    'YOUR_WEB_CLIENT_ID.apps.googleusercontent.com', // iOS client
+    '127446461792-nbdkj58g8u3klpusvh1pkjdv9hsuo3nb.apps.googleusercontent.com', // Web client (serverClientId)
+    '127446461792-eg8qcd366b2cjfk9nmc4vu2pu5okq2u9.apps.googleusercontent.com', // iOS client
 ];
 const APPLE_AUDIENCES = [
     'com.aboostoplus.app',

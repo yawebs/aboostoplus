@@ -9,7 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 // Standalone "Explore an area": pick any neighbourhood and get the same AI
 // briefing shown on listings (electricity, security, roads, water, flooding,
-// internet & MTN FiberX, landmarks, pros/cons, tips).
+// internet & home fibre, landmarks, pros/cons, tips).
 class ExploreAreaScreen extends StatefulWidget {
   const ExploreAreaScreen({Key? key}) : super(key: key);
 
@@ -43,14 +43,14 @@ class _ExploreAreaScreenState extends State<ExploreAreaScreen> {
 
   // Popular picks - names match lib/utility/states_data.dart exactly.
   static const _popular = [
-    _Area('Lekki Phase 1', 'Eti Osa', 'Lagos State'),
-    _Area('Woji', 'Obio/Akpor', 'Rivers State'),
-    _Area('Gwarinpa', 'Abuja Municipal Area Council', 'Federal Capital Territory'),
-    _Area('Ikeja GRA', 'Ikeja', 'Lagos State'),
-    _Area('Rumuokoro', 'Obio/Akpor', 'Rivers State'),
-    _Area('GRA Phase 2', 'Port Harcourt', 'Rivers State'),
-    _Area('Independence Layout', 'Enugu North', 'Enugu State'),
-    _Area('Bodija', 'Ibadan North', 'Oyo State'),
+    _Area('Bole Atlas', 'Bole', 'Addis Ababa'),
+    _Area('CMC', 'Yeka', 'Addis Ababa'),
+    _Area('Kazanchis', 'Kirkos', 'Addis Ababa'),
+    _Area('Old Airport', 'Nifas Silk-Lafto', 'Addis Ababa'),
+    _Area('Piassa', 'Hawassa', 'Sidama Region'),
+    _Area('KM4', 'Hodan', 'Banadir (Mogadishu)'),
+    _Area('Jigjiga Yar', 'Hargeisa', 'Somaliland'),
+    _Area('', 'Garowe', 'Puntland'),
   ];
 
   final _community = TextEditingController();
@@ -79,7 +79,13 @@ class _ExploreAreaScreenState extends State<ExploreAreaScreen> {
       final prefs = await SharedPreferences.getInstance();
       final list = prefs.getStringList(_recentKey) ?? [];
       if (!mounted) return;
-      setState(() => _recent = list.map(_Area.decode).whereType<_Area>().toList());
+      // Drop areas whose region is no longer in the list (e.g. saved before
+      // the move from Nigeria) - the region dropdown can't show them.
+      setState(() => _recent = list
+          .map(_Area.decode)
+          .whereType<_Area>()
+          .where((a) => countryOfState(a.state) != null)
+          .toList());
     } catch (_) {}
   }
 
@@ -108,7 +114,7 @@ class _ExploreAreaScreenState extends State<ExploreAreaScreen> {
     }
     final community = _community.text.trim();
     if (_state == null) {
-      showToast('Choose a state');
+      showToast('Choose a region');
       return;
     }
     if (community.isEmpty && _city == null) {
@@ -273,7 +279,7 @@ class _ExploreAreaScreenState extends State<ExploreAreaScreen> {
           ),
           const SizedBox(height: 10),
           Text(
-            'Ask our AI about electricity, security, flooding, internet and MTN FiberX, before you move.',
+            'Ask our AI about electricity, security, flooding, water and internet, before you move.',
             style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.8),
                 fontSize: 13.5,
@@ -343,7 +349,7 @@ class _ExploreAreaScreenState extends State<ExploreAreaScreen> {
           isExpanded: true,
           dropdownColor: palette.paper,
           style: TextStyle(color: palette.ink, fontSize: 15),
-          decoration: _decoration(palette, 'State', Icons.map_rounded),
+          decoration: _decoration(palette, 'Region', Icons.map_rounded),
           items: [
             for (final s in allStatesAndCities)
               DropdownMenuItem(value: s.state, child: Text(s.state)),
@@ -362,7 +368,7 @@ class _ExploreAreaScreenState extends State<ExploreAreaScreen> {
           style: TextStyle(color: palette.ink, fontSize: 15),
           decoration: _decoration(
               palette,
-              _state == null ? 'City / LGA (pick a state first)' : 'City / LGA',
+              _state == null ? 'City / sub-city (pick a region first)' : 'City / sub-city',
               Icons.location_city_rounded),
           items: [
             for (final c in _cities) DropdownMenuItem(value: c, child: Text(c)),
@@ -379,7 +385,7 @@ class _ExploreAreaScreenState extends State<ExploreAreaScreen> {
           style: TextStyle(color: palette.ink, fontSize: 15),
           decoration: _decoration(palette, 'Neighbourhood',
               Icons.signpost_rounded,
-              hint: 'e.g. Woji, Lekki Phase 1, Gwarinpa'),
+              hint: 'e.g. Bole Atlas, CMC, KM4'),
         ),
         const SizedBox(height: 16),
         SizedBox(

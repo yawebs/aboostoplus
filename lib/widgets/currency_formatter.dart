@@ -1,7 +1,14 @@
+import 'package:eafind/utility/region.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
+// Formats a price field as you type ("Br 25,000" / "$1,200"). The upload
+// forms strip everything but digits before saving, so the symbol is display
+// only. `state` is the listing's region; without it the user's region is used.
 class CurrencyInputFormatter extends TextInputFormatter {
+  final String? state;
+  CurrencyInputFormatter({this.state});
+
   @override
   TextEditingValue formatEditUpdate(
       TextEditingValue oldValue, TextEditingValue newValue) {
@@ -16,11 +23,10 @@ class CurrencyInputFormatter extends TextInputFormatter {
     // 3. Convert to a number (handling potential empty strings after stripping)
     double value = double.parse(newText.isEmpty ? '0' : newText);
 
-    // 4. Format the number
-    // Use .simpleCurrency(decimalDigits: 0) to avoid adding .00 automatically
+    // 4. Format the number with the region's currency symbol
     final formatter = NumberFormat.currency(
-      locale: 'en_NG', name: 'NGN', // or your specific locale
-      symbol: '₦',
+      locale: 'en_US',
+      symbol: countryInfoFor(state).symbol,
       decimalDigits: 0,
     );
 

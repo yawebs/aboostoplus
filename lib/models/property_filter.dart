@@ -1,4 +1,5 @@
 import 'package:eafind/models/property_model.dart';
+import 'package:eafind/utility/region.dart';
 
 enum MediaFilter { any, photos, videos }
 
@@ -134,15 +135,16 @@ class PropertyFilter {
     );
   }
 
-  // Short human label, e.g. "2Bed-Room · ₦500K–₦1.5M · Rumuokoro".
+  // Short human label, e.g. "2Bed-Room · Br 500K–Br 1.5M · Bole".
   String describe(String keyword) {
+    final sym = countryInfoFor(state).symbol;
     String naira(int v) {
       if (v >= 1000000) {
         final m = v / 1000000;
-        return '₦${m == m.roundToDouble() ? m.toInt() : m.toStringAsFixed(1)}M';
+        return '$sym${m == m.roundToDouble() ? m.toInt() : m.toStringAsFixed(1)}M';
       }
-      if (v >= 1000) return '₦${(v / 1000).round()}K';
-      return '₦$v';
+      if (v >= 1000) return '$sym${(v / 1000).round()}K';
+      return '$sym$v';
     }
 
     final parts = <String>[

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:eafind/utility/region.dart';
 
 import 'package:eafind/theme/app_palette.dart';
 import 'package:dio/dio.dart';
@@ -17,7 +18,6 @@ import 'package:provider/provider.dart';
 import 'package:eafind/providers/usermodel_provider.dart';
 import 'package:eafind/screens/authscreen/login_screen.dart';
 import 'package:eafind/services/search_alerts_service.dart';
-import 'package:intl/intl.dart';
 
 import '../const/constant.dart';
 
@@ -378,7 +378,7 @@ class _SearchSheetState extends State<SearchSheet> {
   // One removable chip per active filter group, plus "Clear all".
   Widget _activeFilterChips(AppPalette palette) {
     final f = _filter;
-    String naira(int v) => '₦${NumberFormat.compact().format(v)}';
+    String naira(int v) => formatPrice(v, state: f.state, compact: true);
     final chips = <MapEntry<String, PropertyFilter>>[
       if (f.categories.isNotEmpty)
         MapEntry(

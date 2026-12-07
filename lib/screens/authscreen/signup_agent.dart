@@ -38,7 +38,7 @@ class _SignAgentState extends State<SignAgent> {
   ];
   List<String> states = [];
   List<dynamic> cities = [];
-  String selectedState = 'State';
+  String selectedState = 'Region';
   String selectedCity = 'Choose City';
   var firstName, lastName, residentialAddress, email, password, phone, leadUId;
   bool isLoading = false;
@@ -69,8 +69,8 @@ class _SignAgentState extends State<SignAgent> {
   submitForm() async {
     if (selectedUserType == 'Account Type') {
       showErrorSnackbar('Please Choose Account type', context);
-    } else if (selectedState == 'State') {
-      showErrorSnackbar('Choose State', context);
+    } else if (selectedState == 'Region') {
+      showErrorSnackbar('Choose Region', context);
     } else if (selectedCity == 'Choose City') {
       showErrorSnackbar('Choose City', context);
     } else {
@@ -715,9 +715,9 @@ class _SignAgentState extends State<SignAgent> {
 
   Widget _webStateDropdown() {
     return DropdownButtonFormField<String>(
-      value: selectedState == 'State' ? null : selectedState,
-      decoration: const InputDecoration(labelText: 'State'),
-      hint: const Text('Choose state'),
+      value: selectedState == 'Region' ? null : selectedState,
+      decoration: const InputDecoration(labelText: 'Region'),
+      hint: const Text('Choose region'),
       items:
           states.map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
       onChanged: (value) {
@@ -745,7 +745,7 @@ class _SignAgentState extends State<SignAgent> {
 
   Widget stateDropdown() {
     return formContainer(
-      title: 'State',
+      title: 'Region',
       context: context,
       child: Padding(
         padding: const EdgeInsets.all(0.0),

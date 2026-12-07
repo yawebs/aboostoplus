@@ -1,4 +1,5 @@
 import 'package:eafind/theme/app_palette.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:eafind/models/property_model.dart';
@@ -12,7 +13,6 @@ import 'package:flutter/material.dart';
 import 'package:eafind/widgets/save_button.dart';
 import 'dart:ui' show FontFeature, ImageFilter;
 
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../const/constant.dart';
@@ -421,7 +421,7 @@ class _PropertyGalleryState extends State<_PropertyGallery> {
         Text.rich(
           TextSpan(children: [
             TextSpan(
-              text: '₦${NumberFormat().format(property.amount)}',
+              text: '${formatPrice(property.amount, state: property.location)}',
               style: const TextStyle(
                 fontFamily: 'Fraunces',
                 fontSize: 26,
@@ -528,7 +528,7 @@ class _PriceLine extends StatelessWidget {
       children: [
         Text.rich(TextSpan(children: [
           TextSpan(
-            text: '₦${NumberFormat().format(property.amount)}',
+            text: '${formatPrice(property.amount, state: property.location)}',
             style: TextStyle(
               fontFamily: 'Fraunces',
               fontSize: 22,
@@ -665,7 +665,7 @@ class _TextPoster extends StatelessWidget {
               borderRadius: BorderRadius.circular(999),
             ),
             child: Text(
-              '₦${NumberFormat().format(property.amount)}${property.priceSuffix}',
+              '${formatPrice(property.amount, state: property.location)}${property.priceSuffix}',
               style: TextStyle(
                   color: fg, fontWeight: FontWeight.w800, fontSize: 14),
             ),

@@ -1,4 +1,5 @@
 import 'package:eafind/theme/app_palette.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:eafind/models/chat_item_ref.dart';
 import 'package:eafind/providers/usermodel_provider.dart';
 import 'package:eafind/screens/marketplace/chat_screen.dart';
@@ -312,7 +313,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                       shape: BoxShape.circle,
                                     ),
                                     child: Center(
-                                        child: Text('₦',
+                                        child: Text(currencySymbol(),
                                             style: tStyle(color: white))),
                                   ),
                                   const SizedBox(width: 10),
@@ -847,8 +848,8 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                 height: 36,
                 decoration: BoxDecoration(
                     color: AppColors.primary, shape: BoxShape.circle),
-                child: const Center(
-                    child: Text('₦', style: TextStyle(color: Colors.white))),
+                child: Center(
+                    child: Text(currencySymbol(), style: const TextStyle(color: Colors.white))),
               ),
               const SizedBox(width: 10),
               Text(

@@ -1,15 +1,15 @@
 import 'package:eafind/widgets/verified_badge.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:eafind/theme/app_palette.dart';
 import 'package:eafind/providers/usermodel_provider.dart';
 import 'package:eafind/screens/authscreen/login_screen.dart';
 import 'package:eafind/services/db_services.dart';
-import 'package:eafind/widgets/payment_sheet.dart';
+import 'package:eafind/widgets/inspection_sheet.dart';
 import 'package:eafind/widgets/review_list.dart';
 import 'package:eafind/widgets/video_player_controlls_widget.dart';
 import 'package:eafind/widgets/view_photo_widget.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../const/constant.dart';
@@ -34,7 +34,7 @@ class _HouseDetailsScreenState extends State<HouseDetailsScreen> {
   UserModel? user;
   bool isLoading = false;
 
-  showPaymentInfoModal() {
+  showInspectionSheet() {
     showModalBottomSheet(
         backgroundColor: context.palette.paper,
         context: context,
@@ -45,7 +45,7 @@ class _HouseDetailsScreenState extends State<HouseDetailsScreen> {
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
         builder: (ctx) {
-          return Paymentsheet(
+          return InspectionSheet(
             property: widget.property,
             userCustomer: user!,
           );
@@ -93,7 +93,7 @@ class _HouseDetailsScreenState extends State<HouseDetailsScreen> {
                           if (user == null) {
                             goTo(context, LoginScreen(fromNav: true), false);
                           } else {
-                            showPaymentInfoModal();
+                            showInspectionSheet();
                           }
                         },
                         child: Container(
@@ -140,7 +140,7 @@ class _HouseDetailsScreenState extends State<HouseDetailsScreen> {
                       style:
                           TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                     ),
-                    Text('₦${NumberFormat().format(widget.property.amount)}',
+                    Text('${formatPrice(widget.property.amount, state: widget.property.location)}',
                         style: TextStyle(
                             fontWeight: FontWeight.bold, fontSize: 18))
                   ],
@@ -235,7 +235,7 @@ class _HouseDetailsScreenState extends State<HouseDetailsScreen> {
                                           color: grey),
                                     ),
                                     Text(
-                                      '₦${NumberFormat().format(widget.property.agentFee)}',
+                                      '${formatPrice(widget.property.agentFee, state: widget.property.location)}',
                                       style: TextStyle(
                                           fontWeight: FontWeight.bold,
                                           fontSize: 18),
@@ -258,7 +258,7 @@ class _HouseDetailsScreenState extends State<HouseDetailsScreen> {
                                           color: grey),
                                     ),
                                     Text(
-                                      '₦${NumberFormat().format(widget.property.cautionFee)}',
+                                      '${formatPrice(widget.property.cautionFee, state: widget.property.location)}',
                                       style: TextStyle(
                                           fontWeight: FontWeight.bold,
                                           fontSize: 18),
@@ -281,7 +281,7 @@ class _HouseDetailsScreenState extends State<HouseDetailsScreen> {
                                           color: grey),
                                     ),
                                     Text(
-                                      '₦${NumberFormat().format(widget.property.legalFee)}',
+                                      '${formatPrice(widget.property.legalFee, state: widget.property.location)}',
                                       style: TextStyle(
                                           fontWeight: FontWeight.bold,
                                           fontSize: 18),

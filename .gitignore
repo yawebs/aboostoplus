@@ -57,3 +57,6 @@ ios/Runner/GoogleService-Info.plist
 android/key.properties
 *.jks
 *.keystore
+
+# Rendered store screenshots/mockups (rebuild with store_assets/render.ps1)
+store_assets/out/

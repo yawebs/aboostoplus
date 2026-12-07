@@ -30,7 +30,7 @@ class _VideosScreenState extends State<VideosScreen> {
   UserModel? onlineUser;
 
   List<PropertyModel> allProperties = [];
-  String selectedState = 'State';
+  String selectedState = 'Region';
   bool changingSettings = false;
   bool isBadNetwork = true;
   bool isLoading = false;
