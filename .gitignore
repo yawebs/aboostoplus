@@ -60,3 +60,8 @@ android/key.properties
 
 # Rendered store screenshots/mockups (rebuild with store_assets/render.ps1)
 store_assets/out/
+
+# PHP Composer packages (recreate with `composer install`; the server loads lib/include/vendor)
+/vendor/
+lib/call/vendor/
+lib/include/vendor/
