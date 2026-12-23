@@ -6,8 +6,11 @@ import 'dart:io' show Platform;
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import 'notification_router.dart';
+
+enum NotificationPermission { granted, notAsked, denied }
 
 class PushNotificationService {
   PushNotificationService._();
@@ -35,10 +38,12 @@ class PushNotificationService {
     const androidSettings = AndroidInitializationSettings(
       '@mipmap/launcher_icon',
     );
+    // Never prompt here: permission is asked only after the user agrees in
+    // NotificationConsent (App Store guideline 4.5.4).
     const iosSettings = DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
     );
     const initSettings = InitializationSettings(
       android: androidSettings,
@@ -55,8 +60,12 @@ class PushNotificationService {
             AndroidFlutterLocalNotificationsPlugin>();
 
     await androidNotifications?.createNotificationChannel(_androidChannel);
-    await androidNotifications?.requestNotificationsPermission();
-    await requestPermission();
+    // Doesn't prompt; only affects how pushes show while the app is open.
+    await _messaging.setForegroundNotificationPresentationOptions(
+      alert: true,
+      badge: true,
+      sound: true,
+    );
     listenForForegroundMessages();
     unawaited(_listenForTaps());
 
@@ -92,63 +101,53 @@ class PushNotificationService {
     await androidNotifications?.createNotificationChannel(_androidChannel);
   }
 
-  static Future<NotificationSettings> requestPermission() async {
-    final settings = await _messaging.requestPermission(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
-
-    await _messaging.setForegroundNotificationPresentationOptions(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
-
-    return settings;
+  /// Whether the user has allowed notifications, has refused, or hasn't
+  /// been asked yet. Never shows a prompt.
+  static Future<NotificationPermission> permission() async {
+    if (kIsWeb) return NotificationPermission.denied;
+    if (Platform.isAndroid) {
+      // Android 13+ has a runtime permission; older versions are always on.
+      final status = await Permission.notification.status;
+      if (status.isGranted) return NotificationPermission.granted;
+      if (status.isPermanentlyDenied) return NotificationPermission.denied;
+      return NotificationPermission.notAsked;
+    }
+    final settings = await _messaging.getNotificationSettings();
+    switch (settings.authorizationStatus) {
+      case AuthorizationStatus.authorized:
+      case AuthorizationStatus.provisional:
+        return NotificationPermission.granted;
+      case AuthorizationStatus.notDetermined:
+        return NotificationPermission.notAsked;
+      default:
+        return NotificationPermission.denied;
+    }
   }
 
-  /// Returns the Firebase Cloud Messaging registration token for the device.
-  static Future<String?> getDeviceToken() async {
+  static Future<bool> isAuthorized() async =>
+      await permission() == NotificationPermission.granted;
+
+  /// Shows the system permission prompt. Only call this after the user
+  /// has chosen to turn notifications on (see NotificationConsent).
+  static Future<bool> askUserPermission() async {
     await ensureInitialized();
-
-    if (Platform.isIOS) {
-      return getDeviceTokenIos();
+    if (Platform.isAndroid) {
+      await Permission.notification.request();
+    } else {
+      await _messaging.requestPermission(alert: true, badge: true, sound: true);
     }
-    return getDeviceTokenAndroid();
+    return isAuthorized();
   }
 
-  static Future<String?> getDeviceTokenIos() async {
+  /// This device's Firebase Cloud Messaging token, or null when the user
+  /// hasn't allowed notifications. Never shows a prompt.
+  static Future<String?> getDeviceToken() async {
     try {
-      final settings = await requestPermission();
-      if (!_isNotificationAuthorized(settings.authorizationStatus)) {
-        return null;
-      }
-
-      // FCM on iOS requires APNS to be registered before getToken() succeeds.
-      // await _waitForApnsToken();
-
-      return _fetchFcmToken();
+      await ensureInitialized();
+      if (!await isAuthorized()) return null;
+      return await _fetchFcmToken();
     } catch (error, stackTrace) {
-      log(
-        'Unable to get FCM device token on iOS',
-        error: error,
-        stackTrace: stackTrace,
-      );
-      return null;
-    }
-  }
-
-  static Future<String?> getDeviceTokenAndroid() async {
-    try {
-      await requestPermission();
-      return _fetchFcmToken();
-    } catch (error, stackTrace) {
-      log(
-        'Unable to get FCM device token on Android',
-        error: error,
-        stackTrace: stackTrace,
-      );
+      log('Unable to get FCM device token', error: error, stackTrace: stackTrace);
       return null;
     }
   }
@@ -159,24 +158,6 @@ class PushNotificationService {
     });
 
     return fcmToken;
-  }
-
-  static Future<void> _waitForApnsToken({
-    int maxAttempts = 10,
-    Duration delay = const Duration(milliseconds: 500),
-  }) async {
-    for (var attempt = 0; attempt < maxAttempts; attempt++) {
-      final apnsToken = await _messaging.getAPNSToken();
-      if (apnsToken != null && apnsToken.isNotEmpty) {
-        return;
-      }
-      await Future.delayed(delay);
-    }
-  }
-
-  static bool _isNotificationAuthorized(AuthorizationStatus status) {
-    return status == AuthorizationStatus.authorized ||
-        status == AuthorizationStatus.provisional;
   }
 
   static void listenForForegroundMessages() {

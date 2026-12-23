@@ -3,6 +3,7 @@ import 'package:eafind/const/constant.dart';
 import 'package:eafind/models/user_model.dart';
 import 'package:eafind/screens/users/delete_account.dart';
 import 'package:eafind/screens/users/edit_profile.dart';
+import 'package:eafind/services/notification_consent.dart';
 import 'package:eafind/services/providers/saved_homes_provider.dart';
 import 'package:eafind/services/providers/theme_mode_provider.dart';
 import 'package:flutter/material.dart';
@@ -130,6 +131,15 @@ class _AppDrawerState extends State<AppDrawer> {
                   title: 'Edit profile',
                   subtitle: 'Name, photo & contact details',
                   onTap: () => _open(EditProfile()),
+                ),
+                _tile(
+                  palette,
+                  icon: Icons.notifications_rounded,
+                  color: const Color(0xFFD96A0B),
+                  title: 'Notifications',
+                  subtitle: 'Messages, inspections & search alerts',
+                  onTap: () => NotificationConsent.openFromMenu(context,
+                      userId: widget.onlineUser.id),
                 ),
                 _sectionLabel(palette, 'APPEARANCE'),
                 _themeSelector(palette),

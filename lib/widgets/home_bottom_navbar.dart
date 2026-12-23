@@ -25,6 +25,7 @@ import '../theme/app_theme.dart';
 
 import 'package:flutter/material.dart';
 import 'package:eafind/services/notification_router.dart';
+import 'package:eafind/services/notification_consent.dart';
 
 import '../screens/leads/leads_dashboard.dart';
 import '../screens/marketplace/market_home.dart';
@@ -77,6 +78,11 @@ class _BottomNavHomeState extends State<BottomNavHome> {
       if (mounted) UpdateChecker.check(context);
       // Opens any notification that was tapped to launch the app.
       NotificationRouter.markReady();
+      // Signed in: offer notifications once (never forced, see
+      // NotificationConsent), or sync the token if already allowed.
+      if (mounted && user != null) {
+        NotificationConsent.maybeAsk(context, userId: user!.id);
+      }
     });
   }
 
