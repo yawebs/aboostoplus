@@ -1,10 +1,10 @@
 import 'package:eafind/theme/app_palette.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:eafind/models/property_model.dart';
 import 'package:eafind/screens/all_reels_video_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:eafind/widgets/save_button.dart';
-import 'package:intl/intl.dart';
 
 import '../const/constant.dart';
 import '../screens/house_details_screen.dart';
@@ -311,7 +311,7 @@ class HouseWidgetProfile extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
       ),
       child: Text(
-        '₦${NumberFormat.compact().format(property.amount)}${property.priceSuffix}',
+        '${formatPrice(property.amount, state: property.location, compact: true)}${property.priceSuffix}',
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(

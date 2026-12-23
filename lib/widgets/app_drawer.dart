@@ -1,9 +1,9 @@
 import 'package:eafind/theme/app_palette.dart';
 import 'package:eafind/const/constant.dart';
 import 'package:eafind/models/user_model.dart';
-import 'package:eafind/screens/agents/bank_details.dart';
 import 'package:eafind/screens/users/delete_account.dart';
 import 'package:eafind/screens/users/edit_profile.dart';
+import 'package:eafind/services/notification_consent.dart';
 import 'package:eafind/services/providers/saved_homes_provider.dart';
 import 'package:eafind/services/providers/theme_mode_provider.dart';
 import 'package:flutter/material.dart';
@@ -134,11 +134,12 @@ class _AppDrawerState extends State<AppDrawer> {
                 ),
                 _tile(
                   palette,
-                  icon: Icons.account_balance_rounded,
-                  color: const Color(0xFF2E9E8F),
-                  title: 'Bank details',
-                  subtitle: 'Where your payouts go',
-                  onTap: () => _open(const BankDetails()),
+                  icon: Icons.notifications_rounded,
+                  color: const Color(0xFFD96A0B),
+                  title: 'Notifications',
+                  subtitle: 'Messages, inspections & search alerts',
+                  onTap: () => NotificationConsent.openFromMenu(context,
+                      userId: widget.onlineUser.id),
                 ),
                 _sectionLabel(palette, 'APPEARANCE'),
                 _themeSelector(palette),

@@ -1,4 +1,5 @@
 import 'package:eafind/theme/app_palette.dart';
+import 'package:eafind/utility/region.dart';
 
 import 'package:eafind/auths/auth_service.dart';
 import 'package:eafind/models/chat_item_ref.dart';
@@ -91,7 +92,7 @@ class _DealsWidgetState extends State<DealsWidget> {
       return;
     }
     setState(() => isDialing = true);
-    await FlutterPhoneDirectCaller.callNumber('+234$phone');
+    await FlutterPhoneDirectCaller.callNumber(dialable(phone.toString(), state: counterpart?.state));
     if (mounted) setState(() => isDialing = false);
   }
 

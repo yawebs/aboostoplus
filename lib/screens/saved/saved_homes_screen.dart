@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:eafind/const/constant.dart';
 import 'package:eafind/models/property_model.dart';
 import 'package:eafind/screens/house_details_screen.dart';
@@ -6,7 +7,6 @@ import 'package:eafind/services/providers/saved_homes_provider.dart';
 import 'package:eafind/theme/app_palette.dart';
 import 'package:eafind/widgets/save_button.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 // The user's saved ("hearted") listings, newest first. Un-hearting a home
@@ -206,7 +206,7 @@ class _SavedCard extends StatelessWidget {
                     ],
                     const SizedBox(height: 6),
                     Text(
-                      '₦${NumberFormat('#,##0').format(amount)}${p.priceSuffix}',
+                      '${formatPrice(amount, state: p.location)}${p.priceSuffix}',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,

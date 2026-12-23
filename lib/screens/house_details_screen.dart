@@ -1,4 +1,5 @@
 import 'package:eafind/widgets/verified_badge.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:eafind/theme/app_palette.dart';
 import 'dart:convert';
 
@@ -6,7 +7,7 @@ import 'package:eafind/providers/usermodel_provider.dart';
 import 'package:eafind/screens/authscreen/login_screen.dart';
 import 'package:eafind/services/db_services.dart';
 import 'package:eafind/theme/app_theme.dart';
-import 'package:eafind/widgets/payment_sheet.dart';
+import 'package:eafind/widgets/inspection_sheet.dart';
 import 'package:eafind/widgets/review_list.dart';
 import 'package:eafind/widgets/shared_widgets.dart';
 import 'package:eafind/widgets/video_player_controlls_widget.dart';
@@ -16,7 +17,6 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:eafind/widgets/save_button.dart';
 import 'package:eafind/widgets/area_insights_card.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../const/constant.dart';
@@ -46,7 +46,7 @@ class _HouseDetailsScreenState extends State<HouseDetailsScreen> {
   final PageController _imageController = PageController();
   int _currentImage = 0;
 
-  showPaymentInfoModal() {
+  showInspectionSheet() {
     showModalBottomSheet(
         backgroundColor: context.palette.paper,
         context: context,
@@ -57,7 +57,7 @@ class _HouseDetailsScreenState extends State<HouseDetailsScreen> {
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
         builder: (ctx) {
-          return Paymentsheet(
+          return InspectionSheet(
             property: widget.property,
             userCustomer: user!,
           );
@@ -237,7 +237,7 @@ class _HouseDetailsScreenState extends State<HouseDetailsScreen> {
                                                 LoginScreen(fromNav: true),
                                                 false);
                                           } else {
-                                            showPaymentInfoModal();
+                                            showInspectionSheet();
                                           }
                                         },
                                       ),
@@ -406,7 +406,7 @@ class _HouseDetailsScreenState extends State<HouseDetailsScreen> {
             borderRadius: appRadius(20.0),
           ),
           child: Text(
-            '₦${NumberFormat().format(widget.property.amount)}${widget.property.priceSuffix}',
+            '${formatPrice(widget.property.amount, state: widget.property.location)}${widget.property.priceSuffix}',
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 15,
@@ -611,7 +611,7 @@ class _HouseDetailsScreenState extends State<HouseDetailsScreen> {
 
   // ---------- Other fees: upfront cost breakdown ----------
 
-  String _naira(num v) => '₦${NumberFormat('#,##0').format(v)}';
+  String _naira(num v) => formatPrice(v, state: widget.property.location);
 
   // Rent/price + agent fee (a % of it) + caution + legal, with a stacked bar
   // showing how the upfront total splits, and the total at the bottom.
@@ -1058,7 +1058,7 @@ class _HouseDetailsScreenState extends State<HouseDetailsScreen> {
                       if (user == null) {
                         goTo(context, LoginScreen(fromNav: true), false);
                       } else {
-                        showPaymentInfoModal();
+                        showInspectionSheet();
                       }
                     },
                     child: Container(

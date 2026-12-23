@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:eafind/utility/region.dart';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -416,13 +417,13 @@ class _LandUploadScreenState extends State<LandUploadScreen> {
             title: 'Price',
             children: [
               AppTextField(
-                label: 'Price per plot (₦)',
+                label: 'Price per plot (${currencySymbol(state: _state)})',
                 hint: 'e.g. 3,500,000',
                 controller: _pricePerPlotCtrl,
                 keyboardType: TextInputType.number,
                 inputFormatters: [
                   FilteringTextInputFormatter.digitsOnly,
-                  CurrencyInputFormatter(),
+                  CurrencyInputFormatter(state: _state),
                 ],
                 validator: (v) =>
                     _money(v ?? '') <= 0 ? 'Enter the price per plot' : null,
@@ -432,12 +433,12 @@ class _LandUploadScreenState extends State<LandUploadScreen> {
               const SizedBox(height: 16),
               WebFormRow(children: [
                 AppTextField(
-                  label: 'Legal fee (₦)',
+                  label: 'Legal fee (${currencySymbol(state: _state)})',
                   hint: '0 if none',
                   keyboardType: TextInputType.number,
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly,
-                    CurrencyInputFormatter(),
+                    CurrencyInputFormatter(state: _state),
                   ],
                   onSaved: (v) => _legalFee = (v ?? '').isEmpty ? '0' : v!,
                 ),
@@ -471,8 +472,8 @@ class _LandUploadScreenState extends State<LandUploadScreen> {
             title: 'Location',
             children: [
               _dropdown(
-                label: 'State',
-                hint: 'Choose state',
+                label: 'Region',
+                hint: 'Choose region',
                 value: _state,
                 items: allStatesAndCities.map((s) => s.state).toList(),
                 onChanged: (v) => setState(() {
@@ -480,7 +481,7 @@ class _LandUploadScreenState extends State<LandUploadScreen> {
                   _city = null;
                   _cities = allStatesAndCities
                       .firstWhere((s) => s.state == v,
-                          orElse: () => StatesModel(state: v!, areas: []))
+                          orElse: () => StatesModel(state: v!, country: '', areas: []))
                       .areas
                       .cast<String>();
                 }),
@@ -700,7 +701,7 @@ class _LandUploadScreenState extends State<LandUploadScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  ready ? '₦${fmt.format(_total)}' : 'Enter plots and price',
+                  ready ? formatPrice(_total, state: _state) : 'Enter plots and price',
                   style: TextStyle(
                     fontFamily: ready ? 'Fraunces' : null,
                     fontSize: ready ? 24 : 14,
@@ -713,7 +714,7 @@ class _LandUploadScreenState extends State<LandUploadScreen> {
           ),
           if (ready)
             Text(
-              '$_plots × ₦${fmt.format(_pricePerPlot)}',
+              '$_plots × ${formatPrice(_pricePerPlot, state: _state)}',
               style: const TextStyle(
                   color: Color(0xCCFFFFFF),
                   fontSize: 12,

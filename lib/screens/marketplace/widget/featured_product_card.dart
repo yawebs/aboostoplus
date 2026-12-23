@@ -1,4 +1,5 @@
 import 'package:eafind/theme/app_palette.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
@@ -7,7 +8,6 @@ import '../../../models/new_products_model.dart';
 
 import '../product_details_screen.dart';
 
-import 'package:intl/intl.dart';
 
 /// A wider, landscape-style card meant for horizontally scrolling
 /// "Featured" / "Recommended" / "Recently Added" rails on the home screen.
@@ -206,7 +206,7 @@ class _FeaturedProductCardState extends State<FeaturedProductCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '₦${NumberFormat().format(double.tryParse(widget.product.price.toString()) ?? 0)}',
+                    formatPrice(double.tryParse(widget.product.price.toString()) ?? 0, state: widget.product.state),
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 13,

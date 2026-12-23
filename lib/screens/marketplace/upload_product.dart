@@ -40,7 +40,7 @@ class UploadProduct extends StatefulWidget {
 
 class _UploadProductState extends State<UploadProduct> {
   String selectedItemCategory = 'Item Category';
-  String selectedState = 'Choose State';
+  String selectedState = 'Choose Region';
   String selectedCity = 'Choose City';
   List<String> itemProductsCategory = [];
   List<DropdownMenuItem<String>> itemsStates = [];
@@ -121,8 +121,8 @@ class _UploadProductState extends State<UploadProduct> {
           setState(() {
             isUploading = false;
           });
-        } else if (selectedState == 'Choose State') {
-          showErrorSnackbar('Please choose state to proceed', context);
+        } else if (selectedState == 'Choose Region') {
+          showErrorSnackbar('Please choose a region to proceed', context);
           setState(() {
             isUploading = false;
           });

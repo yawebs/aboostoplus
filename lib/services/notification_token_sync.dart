@@ -1,6 +1,7 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:http/http.dart' as http;
 import '../const/constant.dart'; // for endPoint()
+import 'push_notification_service.dart';
 
 /// Keeps the server's copy of this device's FCM token in sync.
 ///
@@ -12,10 +13,12 @@ import '../const/constant.dart'; // for endPoint()
 /// instead of waiting for the next cold start.
 class NotificationTokenSync {
   /// Push whatever token FCM currently has for this device, right now.
+  /// Does nothing (and never prompts) unless the user has allowed
+  /// notifications.
   static Future<void> syncOnce(String userId) async {
     try {
-      final token = await FirebaseMessaging.instance.getToken();
-      if (token == null) return;
+      final token = await PushNotificationService.getDeviceToken();
+      if (token == null || token.isEmpty) return;
       await _sendToken(userId, token);
     } catch (e) {
       // Non-fatal — worst case, next launch or the refresh listener

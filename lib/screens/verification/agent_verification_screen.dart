@@ -351,13 +351,13 @@ class _IntroView extends StatelessWidget {
                                   color: palette.ink)),
                           const SizedBox(height: 12),
                           _need(palette, Icons.badge_rounded,
-                              'A valid government ID (NIN, driver\'s licence, passport or voter\'s card)'),
+                              'A valid government ID (Fayda, kebele ID, Somali national ID, passport or driver\'s licence)'),
                           _need(palette, Icons.store_rounded,
                               'Your office or business address'),
                           _need(palette, Icons.face_retouching_natural_rounded,
                               'Good light for a quick selfie'),
                           _need(palette, Icons.receipt_long_rounded,
-                              'CAC number if you are registered (optional)'),
+                              'Business registration or trade licence number, if you have one (optional)'),
                         ],
                       ),
                     ),
@@ -928,7 +928,7 @@ class _VerificationFormState extends State<_VerificationForm> {
     if (_step == 0) {
       if (!_detailsKey.currentState!.validate()) return;
       if (_state == null) {
-        showToast('Choose your state');
+        showToast('Choose your region');
         return;
       }
       setState(() => _step = 1);
@@ -1161,7 +1161,7 @@ class _VerificationFormState extends State<_VerificationForm> {
             isExpanded: true,
             dropdownColor: palette.paper,
             style: TextStyle(color: palette.ink, fontSize: 15),
-            decoration: _decoration(palette, 'State', Icons.map_rounded),
+            decoration: _decoration(palette, 'Region', Icons.map_rounded),
             items: [
               for (final s in allStatesAndCities)
                 DropdownMenuItem(value: s.state, child: Text(s.state)),
@@ -1171,20 +1171,20 @@ class _VerificationFormState extends State<_VerificationForm> {
           const SizedBox(height: 14),
           _field(palette,
               controller: _cac,
-              label: 'CAC number (optional)',
-              hint: 'e.g. RC1234567 or BN1234567',
+              label: 'Business reg. / trade licence no. (optional)',
+              hint: 'As printed on your licence',
               icon: Icons.receipt_long_rounded,
               caps: TextCapitalization.characters,
               validator: (v) {
                 final t = (v ?? '').replaceAll(' ', '').toUpperCase();
                 if (t.isEmpty) return null;
-                return RegExp(r'^(RC|BN|IT)?[0-9]{4,10}$').hasMatch(t)
+                return RegExp(r'^[A-Z0-9/\-]{3,25}$').hasMatch(t)
                     ? null
-                    : 'Enter a valid CAC number';
+                    : 'Enter a valid registration or licence number';
               }),
           const SizedBox(height: 10),
           _tip(palette, Icons.info_outline_rounded,
-              'Registered businesses can add their CAC number so the review team can confirm it.'),
+              'Registered businesses can add their registration or trade licence number so the review team can confirm it.'),
         ],
       ),
     );

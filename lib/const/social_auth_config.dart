@@ -1,7 +1,7 @@
 // OAuth client IDs for "Continue with Google" / "Continue with Apple".
 //
 // Google: both IDs come from the Google Cloud project behind the Firebase
-// project (eafind-385a8) -> APIs & Services -> Credentials.
+// project (aboostoplus) -> APIs & Services -> Credentials.
 //   * googleWebClientId: the "Web application" OAuth client. google_sign_in
 //     v7 needs it on Android and iOS so the ID token is issued for the
 //     backend; social_login.php checks the token's audience against it.
@@ -12,9 +12,9 @@
 // bundle ID (com.aboostoplus.app), which social_login.php checks.
 class SocialAuthConfig {
   static const String googleWebClientId =
-      'YOUR_WEB_CLIENT_ID.apps.googleusercontent.com';
+      '127446461792-nbdkj58g8u3klpusvh1pkjdv9hsuo3nb.apps.googleusercontent.com';
   static const String googleIosClientId =
-      'YOUR_IOS_CLIENT_ID.apps.googleusercontent.com';
+      '127446461792-eg8qcd366b2cjfk9nmc4vu2pu5okq2u9.apps.googleusercontent.com';
 
   static bool get isGoogleConfigured => !googleWebClientId.startsWith('YOUR_');
 }

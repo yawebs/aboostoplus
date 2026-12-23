@@ -81,9 +81,18 @@ class _SocialSignInButtonsState extends State<SocialSignInButtons> {
         name: account.displayName,
       );
     } on GoogleSignInException catch (e) {
+      debugPrint('Google sign-in error: ${e.code} ${e.description}');
+      // On Android a setup problem (the installed app's signing SHA-1 not
+      // registered, or the OAuth consent screen still in "Testing") comes
+      // back as `canceled` with "[16] Account reauth failed" right after an
+      // account is picked. Only stay silent for a real user cancel.
+      final desc = (e.description ?? '').toLowerCase();
+      final setupProblem = desc.contains('reauth') || desc.contains('[16]');
       if (e.code != GoogleSignInExceptionCode.canceled) {
-        debugPrint('Google sign-in error: ${e.code} ${e.description}');
         _error('Could not sign in with Google. Please try again.');
+      } else if (setupProblem) {
+        _error('Google sign-in is not available right now. Please sign in '
+            'with your email and password, or try again later.');
       }
     } catch (e) {
       debugPrint('Google sign-in error: $e');

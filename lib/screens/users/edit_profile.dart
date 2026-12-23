@@ -484,7 +484,7 @@ class _EditProfileState extends State<EditProfile> {
         const SizedBox(height: 14),
         _dropdown(
           palette,
-          label: 'State',
+          label: 'Region',
           icon: Icons.map_rounded,
           value: _state,
           items: _stateNames,
@@ -497,7 +497,7 @@ class _EditProfileState extends State<EditProfile> {
         _dropdown(
           palette,
           key: ValueKey(_state),
-          label: _state == null ? 'City (pick a state first)' : 'City / LGA',
+          label: _state == null ? 'City (pick a region first)' : 'City / sub-city',
           icon: Icons.location_city_rounded,
           value: _city,
           items: _citiesFor(_state),

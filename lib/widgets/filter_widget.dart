@@ -22,7 +22,7 @@ class FilterWidget extends StatefulWidget {
 }
 
 class _FilterWidgetState extends State<FilterWidget> {
-  String selectedState = 'Choose State';
+  String selectedState = 'Choose Region';
   String selectedCity = 'Choose City';
   List<String> itemsHouseTypes = [];
   String selectedHouseType = 'Property Type';
@@ -39,7 +39,7 @@ class _FilterWidgetState extends State<FilterWidget> {
   filterProperty() async {
     try {
       List<PropertyModel> results = [];
-      if (selectedState != 'Choose State' &&
+      if (selectedState != 'Choose Region' &&
           selectedCity != 'Choose City' &&
           selectedHouseType != 'Property Type' &&
           community.isNotEmpty) {
@@ -74,8 +74,8 @@ class _FilterWidgetState extends State<FilterWidget> {
           });
         }
       } else {
-        if (selectedState == 'Choose State') {
-          showErrorSnackbar('Please Choose State', context);
+        if (selectedState == 'Choose Region') {
+          showErrorSnackbar('Please choose a region', context);
         } else if (selectedCity == 'Choose City') {
           showErrorSnackbar('Please Choose City', context);
         } else if (selectedHouseType == 'Property Type') {
@@ -260,13 +260,13 @@ class _FilterWidgetState extends State<FilterWidget> {
                   items: itemsStates,
                   onChanged: (value) {}),
             ),
-            selectedState == 'Choose State'
+            selectedState == 'Choose Region'
                 ? const SizedBox.shrink()
                 : const Padding(
                     padding: EdgeInsets.only(left: 8.0, top: 10),
                     child: Text('City'),
                   ),
-            selectedState == 'Choose State'
+            selectedState == 'Choose Region'
                 ? const SizedBox.shrink()
                 : Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 7.0),
@@ -417,11 +417,11 @@ class _FilterWidgetState extends State<FilterWidget> {
                         const SizedBox(height: 16),
                         WebFormRow(children: [
                           DropdownButtonFormField<String>(
-                            value: selectedState == 'Choose State'
+                            value: selectedState == 'Choose Region'
                                 ? null
                                 : selectedState,
-                            decoration: const InputDecoration(labelText: 'State'),
-                            hint: const Text('Choose state'),
+                            decoration: const InputDecoration(labelText: 'Region'),
+                            hint: const Text('Choose region'),
                             items: allStatesAndCities
                                 .map((s) => DropdownMenuItem(
                                     value: s.state, child: Text(s.state)))
@@ -432,7 +432,7 @@ class _FilterWidgetState extends State<FilterWidget> {
                               getCities(value);
                             },
                           ),
-                          if (selectedState != 'Choose State')
+                          if (selectedState != 'Choose Region')
                             DropdownButtonFormField<String>(
                               value: selectedCity == 'Choose City'
                                   ? null

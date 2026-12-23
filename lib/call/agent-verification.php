@@ -134,9 +134,9 @@ try {
         if (mb_strlen($legal) < 4 || mb_strlen($legal) > 150) fail('Enter your full legal name as it appears on your ID');
         if (mb_strlen($business) > 150) fail('Business name is too long');
         if (mb_strlen($address) < 8 || mb_strlen($address) > 255) fail('Enter your office or business address');
-        if ($state === '' || mb_strlen($state) > 60) fail('Choose your state');
-        if ($cac !== '' && !preg_match('/^(RC|BN|IT)?[0-9]{4,10}$/', $cac)) fail('Enter a valid CAC number (e.g. RC1234567 or BN1234567)');
-        if (!isset(AV_ID_TYPES[$idType])) fail('Choose your ID type');
+        if ($state === '' || mb_strlen($state) > 60) fail('Choose your region');
+        if ($cac !== '' && !preg_match('/^[A-Z0-9\/-]{3,25}$/', $cac)) fail('Enter a valid business registration or trade licence number');
+        if (!isset(AV_ID_TYPES[$idType]) || in_array($idType, ['nin', 'voters_card'], true)) fail('Choose your ID type');
         if (!preg_match(AV_ID_TYPES[$idType]['pattern'], $idNumber)) fail('Enter a valid ' . AV_ID_TYPES[$idType]['label'] . ' number');
 
         $front = saveDocument('id_front', true);

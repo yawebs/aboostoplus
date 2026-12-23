@@ -211,34 +211,7 @@ class DbServices {
     return propertyModel;
   }
 
-  static setDefaultBank(ownerid, id) async {
-    Dio _dio = Dio();
-    var data;
-    try {
-      FormData _formData =
-          FormData.fromMap({'update-bank': true, 'ownerId': ownerid, 'id': id});
-      var response = await _dio.post(endPoint('add-bank.php'), data: _formData);
-      data = response.data;
-    } catch (e) {
-      debugPrint(e.toString());
-    }
-    return data;
-  }
 
-  static updateBalance(ownerid, amount) async {
-    Dio _dio = Dio();
-    var data;
-    try {
-      FormData _formData = FormData.fromMap(
-          {'update_balances': true, 'ownerId': ownerid, 'amount': amount});
-      var response =
-          await _dio.post(endPoint('new-payment.php'), data: _formData);
-      data = response.data;
-    } catch (e) {
-      debugPrint(e.toString());
-    }
-    return data;
-  }
 
   static Future<int> getFollowersCount(agentId) async {
     int followersCount = 0;
@@ -258,38 +231,7 @@ class DbServices {
     return followersCount;
   }
 
-  static Future<dynamic> getWalletBalance(ownerId) async {
-    var data;
-    FormData formData =
-        FormData.fromMap({'get_wallet_balance': true, 'ownerId': ownerId});
-    try {
-      var response =
-          await Dio().post(endPoint('new-payment.php'), data: formData);
-      if (response.data['status'] == true) {
-        data = response.data['data'];
-      }
-      debugPrint('hello data is ${response.data}');
-      return data;
-    } catch (e) {
-      debugPrint('Oops error: ${e.toString()}');
-    }
-  }
 
-  static Future<dynamic> getCharges(ownerId) async {
-    var data;
-    FormData formData = FormData.fromMap({'get_platform_charges': true});
-    try {
-      var response =
-          await Dio().post(endPoint('new-payment.php'), data: formData);
-      if (response.data['status'] == true) {
-        data = response.data['data'];
-      }
-      debugPrint('hello data is ${response.data}');
-      return data;
-    } catch (e) {
-      debugPrint('Oops error: ${e.toString()}');
-    }
-  }
 
   static Future<List<dynamic>> getAgentDeals(agentId) async {
     List<dynamic> dealData = [];
@@ -341,30 +283,6 @@ class DbServices {
     return dealData;
   }
 
-  static Future<List<dynamic>> getBanks(userId) async {
-    List<dynamic> banks = [];
-
-    FormData _formdata = FormData.fromMap({'ownerId': userId});
-
-    try {
-      var response =
-          await Dio().post(endPoint('get-banks.php'), data: _formdata);
-      if (response.data['status'] == true &&
-          response.data['message'] == 'Successful') {
-        if (response.data['data'] != null) {
-          banks = response.data['data'];
-        } else {
-          debugPrint('Error: Data is null');
-        }
-      } else {
-        debugPrint(
-            'Error: something went wrong: Response Message: ${response.data['message']} Status is ${response.data['status']}');
-      }
-    } catch (e) {
-      debugPrint(e.toString());
-    }
-    return banks;
-  }
 
   static Future<List<UserModel>> getAgents() async {
     List<UserModel> agents = [];

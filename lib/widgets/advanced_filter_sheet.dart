@@ -1,9 +1,9 @@
 import 'package:eafind/models/house_type_model.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:eafind/models/property_filter.dart';
 import 'package:eafind/theme/app_palette.dart';
 import 'package:eafind/utility/states_data.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 // Opens the filter sheet seeded with [current]; resolves to the new filter,
 // or null if the user closed it without applying.
@@ -30,7 +30,7 @@ class AdvancedFilterSheet extends StatefulWidget {
 }
 
 class _AdvancedFilterSheetState extends State<AdvancedFilterSheet> {
-  // Price slider stops: non-linear so both a ₦50k room and a ₦50M land
+  // Price slider stops: non-linear so both a cheap room and a large land
   // are reachable. The first stop means "no minimum", the last "no maximum".
   static const List<int> _priceSteps = [
     0, 20000, 50000, 100000, 200000, 500000, 1000000, 2000000, //
@@ -60,7 +60,7 @@ class _AdvancedFilterSheetState extends State<AdvancedFilterSheet> {
     return i == -1 ? _priceSteps.length - 1 : i;
   }
 
-  String _naira(int value) => '₦${NumberFormat.compact().format(value)}';
+  String _naira(int value) => formatPrice(value, state: _filter.state, compact: true);
 
   List<String> get _cities {
     if (_filter.state == null) return [];
@@ -432,9 +432,9 @@ class _AdvancedFilterSheetState extends State<AdvancedFilterSheet> {
           dropdownColor: palette.paper,
           style: textStyle,
           decoration:
-              _fieldDecoration(palette, 'Any state', icon: Icons.map_rounded),
+              _fieldDecoration(palette, 'Any region', icon: Icons.map_rounded),
           items: [
-            DropdownMenuItem<String>(value: null, child: Text('Any state')),
+            DropdownMenuItem<String>(value: null, child: Text('Any region')),
             ...allStatesAndCities.map(
                 (s) => DropdownMenuItem(value: s.state, child: Text(s.state))),
           ],

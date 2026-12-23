@@ -646,7 +646,7 @@ class Helper
   }
 
 
-  private $apiKey = 'YOUR_GEMINI_API_KEY';
+  private $apiKey = 'YOUR_GEMINI_API_KEY'; // set on the server only
   // Tried in order; on overload (503), rate limit (429), timeout or a
   // retired model (404) the next one is used. Measured 2026-10-09:
   // gemini-3.8-flash failed ~2/3 calls with 503 "high demand", while these
@@ -668,9 +668,10 @@ class Helper
   public function getAreaInsights($community, $city, $state, $propertyType)
   {
     global $pdo;
-    // "v2|" = schema version: bumped when the prompt's fields change (v2
-    // added internet + MTN FiberX) so older cached entries regenerate.
-    $areaKey = 'v2|' . strtolower(trim("$community|$city|$state"));
+    // "v3|" = schema version: bumped when the prompt's fields change (v2
+    // added internet + MTN FiberX; v3 moved to Ethiopia/Somalia and a
+    // generic home_fibre field) so older cached entries regenerate.
+    $areaKey = 'v3|' . strtolower(trim("$community|$city|$state"));
 
     // 1. Cache hit (fresh within 30 days).
     try {
@@ -686,9 +687,17 @@ class Helper
     }
 
     // 2. Ask Gemini for structured JSON.
-    $place = implode(', ', array_filter([$community, $city, $state, 'Nigeria']));
+    // Regions in Somalia; every other region in the app is in Ethiopia
+    // (matches lib/utility/states_data.dart).
+    $somaliRegions = ['banadir (mogadishu)', 'galmudug', 'hirshabelle', 'jubaland', 'puntland', 'south west state', 'somaliland'];
+    $country = in_array(strtolower(trim((string) $state)), $somaliRegions, true) ? 'Somalia' : 'Ethiopia';
+    $fibreProviders = $country === 'Somalia'
+      ? 'Hormuud, Somtel, Golis, Telesom (in Somaliland) or other local ISPs'
+      : 'Ethio Telecom, Safaricom Ethiopia or other local ISPs';
+
+    $place = implode(', ', array_filter([$community, $city, $state, $country]));
     $prompt = <<<PROMPT
-You are a careful local real estate analyst for Aboostoplus, a Nigerian property app.
+You are a careful local real estate analyst for Aboostoplus, a property app for Ethiopia and Somalia.
 Write a neighbourhood briefing for someone considering a "$propertyType" in: $place.
 
 Rules:
@@ -697,9 +706,10 @@ Rules:
 - If you lack reliable information on a point, set its score to null and say so plainly in the summary.
 - Landmarks must be real, widely known places in or near the area (max 6). If unsure, return fewer.
 - Keep every summary to 1-2 short sentences.
-- For MTN FiberX (MTN Nigeria's fibre-to-the-home broadband): only say "available" if you are
-  confident MTN FiberX serves this specific area. Use "likely" for well-developed estates/areas in
-  cities where MTN FiberX operates, "unlikely" where coverage is improbable, and "unknown" otherwise.
+- For home fibre broadband (from $fibreProviders): only say "available" if you are
+  confident fibre-to-the-home serves this specific area. Use "likely" for well-developed areas in
+  cities where those providers offer home fibre, "unlikely" where coverage is improbable, and
+  "unknown" otherwise. Only list providers you are confident operate there.
   Never claim certainty you do not have; coverage is street-by-street.
 
 Return ONLY JSON with this shape:
@@ -715,7 +725,7 @@ Return ONLY JSON with this shape:
     {"key": "flooding", "label": "Flood safety", "score": 1-5 or null, "summary": "5 means low flood risk"},
     {"key": "transport", "label": "Transport", "score": 1-5 or null, "summary": "..."}
   ],
-  "mtn_fiberx": {"status": "available|likely|unlikely|unknown", "summary": "1 sentence on MTN FiberX fibre coverage here"},
+  "home_fibre": {"status": "available|likely|unlikely|unknown", "providers": ["provider name", "..."], "summary": "1 sentence on home fibre coverage here"},
   "landmarks": [{"name": "...", "type": "school|hospital|market|mall|worship|park|bank|government|transport|other"}],
   "good_for": ["short phrase", "..."],
   "watch_out": ["short phrase", "..."],

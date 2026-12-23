@@ -30,10 +30,11 @@ imageRounte({name}) {
   return 'assets/images/$name';
 }
 
-String pusherAppId = "YOUR_PUSHER_APP_ID";
-String pusherKey = "YOUR_PUSHER_KEY";
-String pusherSecret = ""; // never put the Pusher secret in the app; it lives on the server
-String pusherCluster = "YOUR_PUSHER_CLUSTER";
+String pusherAppId = "2203196";
+String pusherKey = "54c0856d3d9b6a097fbe";
+String pusherSecret =
+    ""; // never put the Pusher secret in the app; it lives on the server
+String pusherCluster = "mt1";
 
 class AppTextStyles {
   static TextStyle serif({

@@ -5,7 +5,6 @@ import 'package:eafind/const/constant.dart';
 import 'package:eafind/providers/userId_provider.dart';
 import 'package:eafind/providers/usermodel_provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,8 +30,9 @@ class AuthService {
 
   Future loginUserEndpoint(String email, String password) async {
     try {
+      // Null unless the user has allowed notifications; never prompts.
+      // (No 'offers' topic: promotional pushes need their own opt-in.)
       String? deviceId = await PushNotificationService.getDeviceToken();
-      await FirebaseMessaging.instance.subscribeToTopic('offers');
       FormData formData = FormData.fromMap({
         'action': 'login',
         'email': email,

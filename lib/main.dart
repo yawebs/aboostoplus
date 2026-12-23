@@ -38,7 +38,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'models/user_model.dart';
 import 'screens/onboarding/feature_tour.dart';
-import 'services/permision_handler_service.dart';
 import 'services/push_notification_service.dart';
 
 // Top-level background handler (Must be outside any class)
@@ -68,7 +67,8 @@ void main() async {
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
   await PushNotificationService.initialize();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  await PermissionService.requestNotificationPermission();
+  // No permission prompt at launch: NotificationConsent asks after sign-in,
+  // and only if the user chooses to turn notifications on.
   // final binding = WidgetsFlutterBinding.ensureInitialized();
   // FlutterNativeSplash.preserve(widgetsBinding: binding);
   // Workmanager().initialize(callbackDispatcher, isInDebugMode: false);
@@ -112,16 +112,7 @@ void main() async {
           (saved ?? SavedHomesProvider())..syncUser(users.userModel?.id),
     ),
   ], child: MyApp()));
-  // unawaited(_requestSystemNotificationPermission());
   FlutterNativeSplash.remove();
-}
-
-Future<void> _requestSystemNotificationPermission() async {
-  try {
-    await PermissionService.requestNotificationPermission();
-  } catch (error) {
-    debugPrint('post-launch notification permission error: $error');
-  }
 }
 
 // Flutter's default ScrollBehavior omits PointerDeviceKind.mouse from

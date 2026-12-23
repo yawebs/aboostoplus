@@ -2,7 +2,6 @@ import 'package:eafind/theme/app_palette.dart';
 import 'package:eafind/const/constant.dart';
 import 'package:eafind/providers/refresh_deal_provider.dart';
 import 'package:eafind/providers/usermodel_provider.dart';
-import 'package:eafind/screens/agents/bank_details.dart';
 import 'package:eafind/screens/agents/user_account.dart';
 import 'package:eafind/screens/notification_view.dart';
 import 'package:eafind/screens/users/edit_profile.dart';
@@ -20,7 +19,6 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
 import 'package:loading_animation_widget/loading_animation_widget.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/user_model.dart';
@@ -36,11 +34,6 @@ class Dashboard extends StatefulWidget {
 class _DashboardState extends State<Dashboard> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   UserModel? onlineUser;
-  int revenue = 0;
-  int income = 0;
-  int withdrawals = 0;
-  int avaiable = 0;
-  int pending = 0;
   var userDeals = [];
   bool isLoading = false;
   getUser() async {
@@ -82,12 +75,11 @@ class _DashboardState extends State<Dashboard> {
       setState(() {
         isLoading = false;
       });
-      showErrorSnackbar('Oops unable to get revenue', context);
-      // getRevenue();
+      showErrorSnackbar('Could not load your inspections', context);
     }
   }
 
-  getRevenue() async {
+  loadInspections() async {
     setState(() {
       isLoading = true;
     });
@@ -99,23 +91,8 @@ class _DashboardState extends State<Dashboard> {
       // while that network request was in flight.
       if (!mounted) return;
 
-      if (data.isNotEmpty) {
-        setState(() {
-          userDeals = data;
-          isLoading = false;
-        });
-        for (var items in data) {
-          setState(() {
-            revenue += int.parse(items['amount'].toString());
-            income += int.parse(items['amount'].toString());
-          });
-        }
-        setState(() {
-          userDeals = data;
-          isLoading = false;
-        });
-      }
       setState(() {
+        if (data.isNotEmpty) userDeals = data;
         isLoading = false;
       });
     } catch (e) {
@@ -124,18 +101,15 @@ class _DashboardState extends State<Dashboard> {
       setState(() {
         isLoading = false;
       });
-      showErrorSnackbar('Oops unable to get revenue', context);
-      // getRevenue();
+      showErrorSnackbar('Could not load your inspections', context);
     }
   }
-
-  getBalance() async {}
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     getUser();
-    getRevenue();
+    loadInspections();
   }
 
   @override
@@ -176,10 +150,7 @@ class _DashboardState extends State<Dashboard> {
           children: [
             _heroSection(context),
             if (onlineUser != null) ...[
-              Transform.translate(
-                offset: const Offset(0, -34),
-                child: _bentoDuo(),
-              ),
+              const SizedBox(height: 22),
               Padding(
                 padding: const EdgeInsets.fromLTRB(22, 0, 22, 0),
                 child: Column(
@@ -264,10 +235,7 @@ class _DashboardState extends State<Dashboard> {
     );
   }
 
-  // Full-bleed gradient hero: greeting/avatar + drawer/notification access,
-  // then the revenue figure treated as the dashboard's headline number
-  // (with a purely decorative sparkline - not bound to any real trend
-  // data, since none is computed here).
+  // Full-bleed gradient hero: greeting/avatar + drawer/notification access.
   Widget _heroSection(BuildContext context) {
     final topInset = MediaQuery.of(context).padding.top;
     return Container(
@@ -368,34 +336,6 @@ class _DashboardState extends State<Dashboard> {
                   ),
                 ],
               ),
-              if (onlineUser != null) ...[
-                const SizedBox(height: 30),
-                Text(
-                  onlineUser!.userType == 'User' ? 'TOTAL SPENT' : 'TOTAL REVENUE',
-                  style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.4,
-                      color: Color(0xFFF7821B)),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  '₦${NumberFormat().format(revenue)}',
-                  style: const TextStyle(
-                      fontFamily: 'Fraunces',
-                      fontSize: 38,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                      height: 1.0),
-                ),
-                const SizedBox(height: 14),
-                SizedBox(
-                  width: 210,
-                  height: 32,
-                  child: CustomPaint(
-                      painter: _SparklinePainter(), size: const Size(210, 32)),
-                ),
-              ],
             ],
           ),
         ],
@@ -445,91 +385,6 @@ class _DashboardState extends State<Dashboard> {
     return 'Good evening';
   }
 
-  // Pending / Available - deliberately unequal widths and one dark, one
-  // light card so the pair reads as a designed duo rather than a
-  // symmetric stat grid.
-  Widget _bentoDuo() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 22),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            flex: 42,
-            child: _bentoCard(
-              icon: Icons.hourglass_empty_rounded,
-              iconBg: AppColors.secondary.withOpacity(0.14),
-              iconColor: const Color(0xFFD96A0B),
-              value: '₦${NumberFormat().format(income)}',
-              label: 'Pending',
-              bg: context.palette.card,
-              valueColor: context.palette.textDark,
-              labelColor: context.palette.textGrey,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            flex: 58,
-            child: _bentoCard(
-              icon: Icons.account_balance_wallet_outlined,
-              iconBg: Colors.white.withOpacity(0.14),
-              iconColor: Colors.white,
-              value: '₦${NumberFormat().format(withdrawals)}',
-              label: 'Available to withdraw',
-              bg: AppColors.primary,
-              valueColor: Colors.white,
-              labelColor: Colors.white.withOpacity(0.65),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _bentoCard({
-    required IconData icon,
-    required Color iconBg,
-    required Color iconColor,
-    required String value,
-    required String label,
-    required Color bg,
-    required Color valueColor,
-    required Color labelColor,
-  }) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: AppShadows.card,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration:
-                BoxDecoration(color: iconBg, borderRadius: BorderRadius.circular(10)),
-            child: Icon(icon, size: 17, color: iconColor),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            value,
-            style: TextStyle(
-                fontFamily: 'Fraunces',
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: valueColor),
-          ),
-          const SizedBox(height: 2),
-          Text(label, style: TextStyle(fontSize: 11, color: labelColor)),
-        ],
-      ),
-    );
-  }
-
   Widget _quickActionsRow(BuildContext context) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
@@ -548,13 +403,6 @@ class _DashboardState extends State<Dashboard> {
               VerifiedBadge.blue,
               VerifiedBadge.blue.withOpacity(0.12),
               () => goTo(context, const AgentVerificationScreen(), false)),
-          const SizedBox(width: 14),
-          _actionCircle(
-              Icons.account_balance_outlined,
-              'Bank details',
-              const Color(0xFFD96A0B),
-              AppColors.secondary.withOpacity(0.14),
-              () => goTo(context, BankDetails(), false)),
           const SizedBox(width: 14),
           _actionCircle(
               Icons.edit_outlined,
@@ -638,43 +486,6 @@ class _DashboardState extends State<Dashboard> {
                       ],
                     ),
                     const SizedBox(height: 24),
-                    onlineUser == null
-                        ? const SizedBox.shrink()
-                        : Wrap(
-                            spacing: 16,
-                            runSpacing: 16,
-                            children: [
-                              SizedBox(
-                                width: 240,
-                                child: StatTile(
-                                  icon: Icons.account_balance_wallet_outlined,
-                                  label: onlineUser!.userType == 'User'
-                                      ? 'Spent'
-                                      : 'Revenue',
-                                  value: '₦${NumberFormat().format(revenue)}',
-                                ),
-                              ),
-                              SizedBox(
-                                width: 240,
-                                child: StatTile(
-                                  icon: Icons.hourglass_empty_rounded,
-                                  label: 'Pending',
-                                  value: '₦${NumberFormat().format(income)}',
-                                  accentColor: AppColors.secondary,
-                                ),
-                              ),
-                              SizedBox(
-                                width: 240,
-                                child: StatTile(
-                                  icon: Icons.savings_outlined,
-                                  label: 'Available',
-                                  value:
-                                      '₦${NumberFormat().format(withdrawals)}',
-                                  accentColor: AppColors.success,
-                                ),
-                              ),
-                            ],
-                          ),
                     const SizedBox(height: 28),
                     Text(
                       'Actions',
@@ -694,8 +505,6 @@ class _DashboardState extends State<Dashboard> {
                             onlineUser!.userType == 'Admin')
                           _actionTile(Icons.account_box, 'Users',
                               () => userListModal(context)),
-                        _actionTile(Icons.home_outlined, 'Bank details',
-                            () => goTo(context, BankDetails(), false)),
                         _actionTile(Icons.edit_outlined, 'Edit profile',
                             () => goTo(context, EditProfile(), false)),
                       ],
@@ -851,47 +660,4 @@ class _DashboardState extends State<Dashboard> {
             ],
           );
   }
-}
-
-// Purely decorative flourish behind the hero revenue figure - not bound
-// to any real trend data.
-class _SparklinePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final path = Path()
-      ..moveTo(0, size.height * 0.78)
-      ..cubicTo(
-        size.width * 0.14,
-        size.height * 0.85,
-        size.width * 0.20,
-        size.height * 0.22,
-        size.width * 0.32,
-        size.height * 0.42,
-      )
-      ..cubicTo(
-        size.width * 0.44,
-        size.height * 0.62,
-        size.width * 0.50,
-        size.height * 0.88,
-        size.width * 0.61,
-        size.height * 0.36,
-      )
-      ..cubicTo(
-        size.width * 0.72,
-        size.height * 0.0,
-        size.width * 0.80,
-        size.height * 0.10,
-        size.width * 1.0,
-        size.height * 0.26,
-      );
-    final paint = Paint()
-      ..color = const Color(0xFFF7821B).withOpacity(0.85)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..strokeCap = StrokeCap.round;
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

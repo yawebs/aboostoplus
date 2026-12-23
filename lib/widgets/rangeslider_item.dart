@@ -1,4 +1,5 @@
 import 'package:cupertino_range_slider_improved/cupertino_range_slider.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:flutter/cupertino.dart';
 
 class RangeSliderItem extends StatefulWidget {
@@ -36,7 +37,7 @@ class _RangeSliderItemState extends State<RangeSliderItem> {
   Widget build(BuildContext context) {
     return FilterItemHolder(
       title: widget.title,
-      value: '₦$minValue\000-$maxValue\00',
+      value: '${formatPrice(minValue)}-${formatPrice(maxValue)}',
       child: CupertinoRangeSlider(
         minValue: minValue.roundToDouble(),
         maxValue: maxValue.roundToDouble(),

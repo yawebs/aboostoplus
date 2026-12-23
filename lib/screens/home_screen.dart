@@ -65,7 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
   bool isLoadingHorizontal = false;
   List<PropertyModel> allProperties = [];
   List<PropertyModel> featuredProperties = [];
-  String selectedState = 'State';
+  String selectedState = 'Region';
   bool changingSettings = false;
   bool isBadNetwork = false;
   // Featured-row dropdown choice; the Recommended feed below always stays

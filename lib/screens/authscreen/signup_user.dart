@@ -30,7 +30,7 @@ class _SignupUserState extends State<SignupUser> {
   bool showPassword = true;
   List<String> states = [];
   List<dynamic> cities = [];
-  String selectedState = 'State';
+  String selectedState = 'Region';
   String selectedCity = 'Choose City';
   var _formKey = GlobalKey<FormState>();
   bool _isLoading = false;
@@ -61,8 +61,8 @@ class _SignupUserState extends State<SignupUser> {
   }
 
   submitForm() async {
-    if (selectedState == 'State') {
-      showErrorSnackbar('Choose State', context);
+    if (selectedState == 'Region') {
+      showErrorSnackbar('Choose Region', context);
     } else if (selectedCity == 'Choose City') {
       showErrorSnackbar('Choose City', context);
     } else {
@@ -415,7 +415,7 @@ class _SignupUserState extends State<SignupUser> {
                           ),
                           const SizedBox(height: 10),
                           formContainer(
-                            title: 'State',
+                            title: 'Region',
                             context: context,
                             child: Padding(
                               padding: const EdgeInsets.all(0.0),
@@ -870,9 +870,9 @@ class _SignupUserState extends State<SignupUser> {
 
   Widget _webStateDropdown() {
     return DropdownButtonFormField<String>(
-      value: selectedState == 'State' ? null : selectedState,
-      decoration: const InputDecoration(labelText: 'State'),
-      hint: const Text('Choose state'),
+      value: selectedState == 'Region' ? null : selectedState,
+      decoration: const InputDecoration(labelText: 'Region'),
+      hint: const Text('Choose region'),
       items: states
           .map((s) => DropdownMenuItem(value: s, child: Text(s)))
           .toList(),

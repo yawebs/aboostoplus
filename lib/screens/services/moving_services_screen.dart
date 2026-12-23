@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:eafind/const/constant.dart';
 import 'package:eafind/models/chat_item_ref.dart';
 import 'package:eafind/models/house_type_model.dart';
@@ -457,7 +458,7 @@ class _ProviderCard extends StatelessWidget {
                     ),
                     if (p.startingPrice != null && p.startingPrice! > 0)
                       Text(
-                        'From ₦${NumberFormat('#,##0').format(p.startingPrice)}',
+                        'From ${formatPrice(p.startingPrice, state: p.state)}',
                         style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w800,

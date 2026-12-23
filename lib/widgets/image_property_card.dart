@@ -1,11 +1,11 @@
 import 'package:eafind/theme/app_palette.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:eafind/widgets/agent_account_profile.dart';
 import 'package:eafind/widgets/reactions_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../const/constant.dart';
 import '../models/property_model.dart';
@@ -107,7 +107,7 @@ class _ImagePropertyCardState extends State<ImagePropertyCard> {
                   ),
             const SizedBox(height: 5),
             Text(
-              '₦${NumberFormat().format(widget.properties[widget.index].amount)}',
+              '${formatPrice(widget.properties[widget.index].amount, state: widget.properties[widget.index].location)}',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
             const SizedBox(height: 5),

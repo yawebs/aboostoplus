@@ -54,7 +54,7 @@ class HouseUploadScreen extends StatefulWidget {
 
 class _HouseUploadScreenState extends State<HouseUploadScreen> {
   String selectedHouseType = 'Property Type';
-  String selectedState = 'Choose State';
+  String selectedState = 'Choose Region';
   String selectedCity = 'Choose City';
   List<String> itemsHouseTypes = [];
   List<DropdownMenuItem<String>> itemsStates = [];
@@ -238,8 +238,8 @@ class _HouseUploadScreenState extends State<HouseUploadScreen> {
           setState(() {
             isUploading = false;
           });
-        } else if (selectedState == 'Choose State') {
-          showErrorSnackbar('Please choose state to proceed', context);
+        } else if (selectedState == 'Choose Region') {
+          showErrorSnackbar('Please choose a region to proceed', context);
           setState(() {
             isUploading = false;
           });
@@ -263,8 +263,8 @@ class _HouseUploadScreenState extends State<HouseUploadScreen> {
           setState(() {
             isUploading = false;
           });
-        } else if (selectedState == 'Choose State') {
-          showErrorSnackbar('Please choose state to proceed', context);
+        } else if (selectedState == 'Choose Region') {
+          showErrorSnackbar('Please choose a region to proceed', context);
           setState(() {
             isUploading = false;
           });
@@ -569,7 +569,7 @@ class _HouseUploadScreenState extends State<HouseUploadScreen> {
                                         inputFormatters: [
                                           FilteringTextInputFormatter
                                               .digitsOnly,
-                                          CurrencyInputFormatter(),
+                                          CurrencyInputFormatter(state: selectedState),
                                         ],
                                         validator: (value) =>
                                             value!.trim().isEmpty
@@ -586,7 +586,7 @@ class _HouseUploadScreenState extends State<HouseUploadScreen> {
                                           inputFormatters: [
                                             FilteringTextInputFormatter
                                                 .digitsOnly,
-                                            CurrencyInputFormatter(),
+                                            CurrencyInputFormatter(state: selectedState),
                                           ],
                                           validator: (value) =>
                                               value!.trim().isEmpty
@@ -601,7 +601,7 @@ class _HouseUploadScreenState extends State<HouseUploadScreen> {
                                           inputFormatters: [
                                             FilteringTextInputFormatter
                                                 .digitsOnly,
-                                            CurrencyInputFormatter(),
+                                            CurrencyInputFormatter(state: selectedState),
                                           ],
                                           validator: (value) =>
                                               value!.trim().isEmpty
@@ -644,12 +644,12 @@ class _HouseUploadScreenState extends State<HouseUploadScreen> {
                                       ),
                                       const SizedBox(height: 12),
                                       _plainDropdownField(
-                                        label: 'State',
+                                        label: 'Region',
                                         hintText: selectedState,
                                         items: itemsStates,
                                         onChanged: (_) {},
                                       ),
-                                      if (selectedState != 'Choose State') ...[
+                                      if (selectedState != 'Choose Region') ...[
                                         const SizedBox(height: 16),
                                         _plainDropdownField(
                                           label: 'City',

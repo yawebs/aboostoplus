@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:eafind/utility/region.dart';
 
 import 'package:eafind/const/constant.dart';
 import 'package:eafind/models/house_type_model.dart';
@@ -77,7 +78,7 @@ class _ListServiceScreenState extends State<ListServiceScreen> {
     }
     if (!_formKey.currentState!.validate()) return;
     if (_state == null) {
-      showToast('Choose the state you work in');
+      showToast('Choose the region you work in');
       return;
     }
     if (_photos.isEmpty) {
@@ -141,7 +142,7 @@ class _ListServiceScreenState extends State<ListServiceScreen> {
                   controller: _description,
                   label: 'What you offer',
                   hint:
-                      'e.g. Truck + 3 loaders, packing materials, same-day moves across Port Harcourt',
+                      'e.g. Truck + 3 loaders, packing materials, same-day moves across Addis Ababa',
                   icon: Icons.description_rounded,
                   maxLines: 4,
                   validator: (v) => (v ?? '').trim().length < 20
@@ -150,7 +151,7 @@ class _ListServiceScreenState extends State<ListServiceScreen> {
               const SizedBox(height: 14),
               _field(palette,
                   controller: _price,
-                  label: 'Starting price (₦, optional)',
+                  label: 'Starting price (${currencySymbol(state: _state)}, optional)',
                   icon: Icons.payments_rounded,
                   keyboard: TextInputType.number),
               _section(palette, 'WHERE YOU WORK'),
@@ -159,7 +160,7 @@ class _ListServiceScreenState extends State<ListServiceScreen> {
                 isExpanded: true,
                 dropdownColor: palette.paper,
                 style: TextStyle(color: palette.ink, fontSize: 15),
-                decoration: _decoration(palette, 'State', Icons.map_rounded),
+                decoration: _decoration(palette, 'Region', Icons.map_rounded),
                 items: [
                   for (final s in allStatesAndCities)
                     DropdownMenuItem(value: s.state, child: Text(s.state)),
@@ -170,7 +171,7 @@ class _ListServiceScreenState extends State<ListServiceScreen> {
               _field(palette,
                   controller: _areas,
                   label: 'Areas you cover',
-                  hint: 'e.g. Rumuokoro, Woji, GRA, Trans Amadi',
+                  hint: 'e.g. Bole, CMC, Kazanchis, Hodan',
                   icon: Icons.location_on_rounded,
                   validator: (v) =>
                       (v ?? '').trim().isEmpty ? 'List the areas you cover' : null),

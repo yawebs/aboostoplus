@@ -1,4 +1,5 @@
 import 'package:eafind/models/user_model.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:flutter/material.dart';
 
 class UsermodelProvider extends ChangeNotifier {
@@ -6,6 +7,7 @@ class UsermodelProvider extends ChangeNotifier {
 
   setUserModel(UserModel user) {
     userModel = user;
+    currentUserState = user.state;
     notifyListeners();
   }
 
@@ -15,6 +17,7 @@ class UsermodelProvider extends ChangeNotifier {
 
   clear() {
     userModel = null;
+    currentUserState = null;
     notifyListeners();
   }
 }

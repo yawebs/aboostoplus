@@ -1,11 +1,12 @@
 import 'package:eafind/theme/app_palette.dart';
+import 'package:eafind/utility/region.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:eafind/models/house_type_model.dart';
 import 'package:eafind/models/property_model.dart';
 import 'package:eafind/screens/house_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:eafind/widgets/save_button.dart';
-import 'package:intl/intl.dart';
+import 'package:eafind/widgets/video_thumbnail.dart';
 
 import '../const/constant.dart';
 
@@ -166,29 +167,27 @@ class ServiceApartmentCard extends StatelessWidget {
 
   Widget _photo(BuildContext context) {
     final palette = context.palette;
-    final hasImage = property.isVideo != 1 && property.images.isNotEmpty;
+    final isVideo = property.isVideo == 1;
     final amount = num.tryParse(property.amount.toString()) ?? 0;
     Widget fallback() => Container(
           color: palette.tile,
-          child: Icon(
-            property.isVideo == 1
-                ? Icons.videocam_outlined
-                : Icons.apartment_rounded,
-            size: 40,
-            color: palette.inkMuted,
-          ),
+          child: Icon(Icons.apartment_rounded,
+              size: 40, color: palette.inkMuted),
         );
     return Stack(
       fit: StackFit.expand,
       children: [
-        hasImage
-            ? CachedNetworkImage(
-                imageUrl: property.images[0],
-                fit: BoxFit.cover,
-                placeholder: (_, __) => Container(color: palette.tile),
-                errorWidget: (_, __, ___) => fallback(),
-              )
-            : fallback(),
+        if (property.images.isEmpty)
+          fallback()
+        else if (isVideo)
+          VideoThumbnail(url: property.images[0], playIconSize: 30)
+        else
+          CachedNetworkImage(
+            imageUrl: property.images[0],
+            fit: BoxFit.cover,
+            placeholder: (_, __) => Container(color: palette.tile),
+            errorWidget: (_, __, ___) => fallback(),
+          ),
         // Bottom fade so the price tag reads on any photo.
         const DecoratedBox(
           decoration: BoxDecoration(
@@ -231,7 +230,34 @@ class ServiceApartmentCard extends StatelessWidget {
           right: 10,
           child: SaveButton(property: property, size: 36),
         ),
-        if (property.images.length > 1 && property.isVideo != 1)
+        if (isVideo)
+          Positioned(
+            bottom: 14,
+            right: 12,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.45),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.videocam_rounded, size: 12, color: Colors.white),
+                  SizedBox(width: 4),
+                  Text(
+                    'Video tour',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          )
+        else if (property.images.length > 1)
           Positioned(
             bottom: 14,
             right: 12,
@@ -274,7 +300,7 @@ class ServiceApartmentCard extends StatelessWidget {
               text: TextSpan(
                 children: [
                   TextSpan(
-                    text: '₦${NumberFormat('#,##0').format(amount)}',
+                    text: formatPrice(amount, state: property.location),
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 17,
